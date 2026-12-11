@@ -1,0 +1,18 @@
+---
+import Card from './Card.astro';
+import VCard from './VCard.astro';
+import Newsletter from './Newsletter.astro';
+const { title, intro = '', items, kind } = Astro.props;
+const q = items.map((s) => s.id).join(',');
+---
+<div class="wrap">
+  <div class="sh" style="padding-top:44px">
+    <div><span class="lab">{kind}</span><h1 class="h" style="font-size:clamp(56px,10vw,130px);margin-top:8px">{title}</h1></div>
+    {intro && <p>{intro}</p>}
+  </div>
+  {items.length > 0 && <div class="rail" style="margin-bottom:30px">{items.map((s) => <VCard s={s} q={q} />)}</div>}
+  <div class="grid">
+    {items.length ? items.map((s) => <Card s={s} q={q} />) : <div class="none">No {title} stories yet. They'll appear here as soon as they're published.</div>}
+  </div>
+</div>
+<Newsletter />

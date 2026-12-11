@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { BRAND, TRAILERS } from '../lib/util.js';
+import { SAMPLE } from '../data/site.js';
+---
+<Base title="Layout preview" noindex banner="Layout preview with sample placeholders. Nothing here is a real story." shorts={[...SAMPLE, BRAND, ...TRAILERS]} ticker={SAMPLE}>
+  <Home list={SAMPLE} />
+</Base>

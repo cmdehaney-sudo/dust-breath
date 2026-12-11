@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Listing from '../../components/Listing.astro';
+import { SERIES } from '../../data/site.js';
+import { STORIES, slug } from '../../lib/util.js';
+export function getStaticPaths() {
+  return SERIES.map((x) => ({ params: { slug: slug(x.n) }, props: { x } }));
+}
+const { x } = Astro.props;
+const items = STORIES.filter((s) => s.series === x.n);
+---
+<Base title={x.n} description={x.d} shorts={items}>
+  <Listing title={x.n} intro={x.d} items={items} kind="Series" />
+</Base>

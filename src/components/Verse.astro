@@ -1,0 +1,10 @@
+---
+const { s } = Astro.props;
+---
+<section class="verse">
+  <div class="wrap rv">
+    <blockquote>“And the LORD God formed man of the dust of the ground, and breathed into his nostrils the breath of life.”</blockquote>
+    <cite>Genesis 2:7</cite>
+    {s && s.scripture && <p style="margin:18px 0 0;font-size:16px">This week's story carries {s.scripture}. <a href={`/story/${s.id}`}>Read “{s.title}” →</a></p>}
+  </div>
+</section>

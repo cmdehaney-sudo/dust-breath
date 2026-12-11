@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import VCard from '../components/VCard.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { STORIES, TRAILERS } from '../lib/util.js';
+const vids = STORIES.length ? STORIES : TRAILERS;
+const q = vids.map((s) => s.id).join(',');
+---
+<Base title="Shorts" description="Every DUST + BREATH story in fifteen seconds." current="shorts" shorts={vids}>
+  <section class="vband" style="margin-top:0;min-height:70vh">
+    <div class="wrap">
+      <div class="sh" style="padding-top:44px"><div><span class="lab">Watch</span><h1 class="h" style="font-size:clamp(56px,10vw,130px);margin-top:8px">Shorts</h1></div><p>{STORIES.length ? 'Every story in fifteen seconds. Tap one and keep swiping.' : 'Series trailers while the first stories are made.'}</p></div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">{vids.map((s) => <VCard s={s} q={q} cls="rv wide" />)}</div>
+    </div>
+  </section>
+  <Newsletter />
+</Base>

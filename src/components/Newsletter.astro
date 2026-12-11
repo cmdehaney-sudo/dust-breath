@@ -1,0 +1,19 @@
+---
+// Set PUBLIC_NEWSLETTER_ACTION in Vercel to your newsletter provider's form URL (e.g. Beehiiv embed/subscribe URL).
+const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION || '';
+---
+<section class="wrap rule" id="letter-block">
+  <div class="nl rv">
+    <div><h2 class="h">Less noise.<br />More meaning.</h2></div>
+    <div>
+      <p style="font-size:18px;margin:0">The Letter lands every Friday: the week's best stories and one verse to carry with you.</p>
+      <form class="nlf" method="post" action={action || undefined} target={action ? '_blank' : undefined} data-live={action ? '1' : ''} novalidate>
+        <label class="meta" style="display:block;width:100%;margin-bottom:6px">Email address
+        <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required style="display:block;width:100%;margin-top:6px" /></label>
+        <button class="btn clay" type="submit">Join</button>
+      </form>
+      <small>I agree that DUST + BREATH may store the details I provide to respond to me. See the <a href="/privacy" style="text-decoration:underline">privacy notice</a>.</small>
+      <div class="msg" role="status"></div>
+    </div>
+  </div>
+</section>

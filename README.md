@@ -1,0 +1,21 @@
+# DUST + BREATH website
+
+Astro static site. Every page is real HTML (good for Google and link previews), with the motion layer (kinetic shorts, autoplaying lead, player) in `public/js/site.js`.
+
+## How stories get here
+`src/data/stories.json` holds the published stories. Nobody edits it by hand: an hourly scheduled task reads the newsroom dashboard, keeps only stories marked **verified**, strips internal fields, and commits this file when it changes. Vercel then rebuilds the site automatically (about a minute).
+
+Story fields used: `id, date, title, summary, source, sourceUrl, sourceDate, pillar, series, scripture` and optionally `body` (paragraphs separated by blank lines), `standfirst, byline, image, imageAlt, imageCredit, video`. Images and video can be an `https://` URL or a file in `public/images/` / `public/video/`.
+
+## Settings (Vercel → Project → Settings → Environment Variables)
+- `SITE_URL` your domain, e.g. `https://dustandbreath.com`
+- `PUBLIC_NEWSLETTER_ACTION` your newsletter provider's form URL (until set, the form says sign-ups open at launch)
+
+## Pages
+`/` home · `/sport` `/culture` `/music` `/life` `/faith` `/stories` · `/series/<name>` · `/story/<id>` · `/shorts` · `/about` `/standards` `/letter` `/privacy` · `/rss.xml` · `/sitemap-index.xml` · `/preview` (layout with sample content, not indexed)
+
+## Local
+```
+npm install
+npm run dev
+```

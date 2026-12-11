@@ -1,0 +1,25 @@
+import raw from '../data/stories.json';
+import { SECTIONS, SERIES } from '../data/site.js';
+
+export const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+export const fmt = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${+m[3]} ${MON[+m[2]-1]} ${m[1]}` : ''; };
+export const short = (d) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${+m[3]} ${MON[+m[2]-1]}` : ''; };
+export const hash = (s) => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+export const ser = (s) => (s.series && s.series !== 'Unassigned' ? s.series : '');
+export const label = (s) => ser(s) || s.pillar || '';
+export const mins = (s) => Math.max(2, Math.round(String(s.body || s.summary || '').split(/\s+/).length / 220) + 1);
+export const pillarOf = (s) => (SECTIONS.includes(s.pillar) ? s.pillar : 'Faith');
+export const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? u : '');
+export const safeImg = (u) => (/^(https:\/\/|\/images\/)/i.test(u || '') ? u : '');
+export const safeVid = (u) => (/^(https:\/\/|\/video\/)/i.test(u || '') && /\.(mp4|webm)(\?|$)/i.test(u) ? u : '');
+export const bibleUrl = (r) => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(String(r).replace(/–/g, '-')) + '&version=NIVUK';
+
+// Only stories the newsroom marked verified ever reach this file (the sync filters them).
+export const STORIES = (Array.isArray(raw) ? raw : []).filter((s) => s && s.id && s.title);
+
+export const BRAND = { id: 'brand', title: 'Made of dust. Given breath.', summary: 'Stories worth your attention. Sport, culture, music, life and faith, from London.', pillar: 'Faith', series: 'DUST + BREATH', scripture: 'Genesis 2:7', brand: true };
+export const TRAILERS = SERIES.map((x) => ({ id: 'trailer-' + slug(x.n), title: x.n, summary: x.d, pillar: x.p, series: 'Series trailer', trailer: true, link: '/series/' + slug(x.n) }));
+
+// What the client-side short player needs (public fields only).
+export const shortData = (s) => ({ id: s.id, title: s.title, summary: s.summary, pillar: s.pillar, series: s.series, scripture: s.scripture, image: safeImg(s.image), video: safeVid(s.video), brand: !!s.brand, trailer: !!s.trailer, link: s.trailer ? s.link : s.brand ? '/letter' : '/story/' + s.id });

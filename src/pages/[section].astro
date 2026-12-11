@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Listing from '../components/Listing.astro';
+import { SECTIONS } from '../data/site.js';
+import { STORIES, slug } from '../lib/util.js';
+export function getStaticPaths() {
+  return SECTIONS.map((x) => ({ params: { section: slug(x) }, props: { name: x } }));
+}
+const { name } = Astro.props;
+const items = STORIES.filter((s) => s.pillar === name);
+---
+<Base title={name} description={`${name} stories from DUST + BREATH.`} current={slug(name)} shorts={items}>
+  <Listing title={name} items={items} kind="Section" />
+</Base>

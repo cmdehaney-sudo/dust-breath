@@ -1,0 +1,22 @@
+export const SECTIONS = ['Sport', 'Culture', 'Music', 'Life', 'Faith', 'Stories'];
+export const SERIES = [
+  { n: 'Faith Fuel', p: 'Sport', d: 'Athletes on what holds when the game is taken away.' },
+  { n: 'Look Again', p: 'Culture', d: 'The data, the trend, the headline. Then the second look.' },
+  { n: 'Behold', p: 'Music', d: 'Sound, worship and the songs that shape what we believe.' },
+  { n: 'Good Question', p: 'Faith', d: 'The questions your group chat argues about, taken seriously.' },
+  { n: 'The Big Read', p: 'Life', d: 'Long, reported, worth the time.' },
+  { n: 'D+B Originals', p: 'Stories', d: 'People, places and grace, told first here.' },
+];
+export const TAGLINE = 'Made of dust. Given breath.';
+export const ABOUT = 'An independent Christian publication for culture, faith and the human experience. London-born, read everywhere.';
+// Layout preview only (/preview). Never real stories.
+export const SAMPLE = [
+  { id: 's1', date: '2026-12-11', title: 'Sample lead headline set in heavy condensed caps', summary: 'A one-line standfirst sits here, saying why this story matters now.', pillar: 'Sport', series: 'Faith Fuel', scripture: 'Philippians 3:7–9', source: 'Source name' },
+  { id: 's2', date: '2026-12-11', title: 'Sample culture story headline', summary: 'Standfirst for a culture piece.', pillar: 'Culture', series: 'Look Again', scripture: 'Luke 2:25–32', source: 'Source name' },
+  { id: 's3', date: '2026-12-11', title: 'Sample music story headline', summary: 'Standfirst for a music piece.', pillar: 'Music', series: 'Behold', source: 'Source name' },
+  { id: 's4', date: '2026-12-10', title: 'Sample life story headline', summary: 'Standfirst for a life piece.', pillar: 'Life', series: 'Unassigned', source: 'Source name' },
+  { id: 's5', date: '2026-12-10', title: 'Sample faith story headline', summary: 'Standfirst for a faith piece.', pillar: 'Faith', series: 'Good Question', source: 'Source name' },
+  { id: 's6', date: '2026-12-10', title: 'Sample stories headline', summary: 'Standfirst for a people story.', pillar: 'Stories', series: 'D+B Originals', source: 'Source name' },
+  { id: 's7', date: '2026-12-09', title: 'Another sample sport headline', summary: 'Standfirst for a sport piece.', pillar: 'Sport', series: 'Faith Fuel', source: 'Source name' },
+  { id: 's8', date: '2026-12-09', title: 'Another sample culture headline', summary: 'Standfirst for a culture piece.', pillar: 'Culture', series: 'The Big Read', source: 'Source name' },
+];

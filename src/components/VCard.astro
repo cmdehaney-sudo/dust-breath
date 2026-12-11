@@ -1,0 +1,13 @@
+---
+import Art from './Art.astro';
+import { label } from '../lib/util.js';
+const { s, q = '', cls = '' } = Astro.props;
+---
+<button type="button" class={`vc ${cls}`} data-play={s.id} data-q={q} aria-label={`Play: ${s.title}`}>
+  <Art s={{ ...s, scripture: '' }}>
+    <span class="lab on">{s.trailer ? 'Trailer' : label(s)}</span>
+    <span class="play" aria-hidden="true"></span>
+    <span class="dur">{s.trailer ? '0:09' : '0:15'}</span>
+  </Art>
+  <div class="ttl">{s.title}</div>
+</button>

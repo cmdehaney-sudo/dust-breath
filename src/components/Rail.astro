@@ -1,0 +1,15 @@
+---
+const { id, title, sub = '', cls = '' } = Astro.props;
+---
+<section class={cls}>
+  <div class="wrap">
+    <div class="sh rv">
+      <div><h2 class="h">{title}</h2></div>
+      <div style="display:flex;gap:16px;align-items:end">
+        {sub && <p>{sub}</p>}
+        <div class="rnav"><button type="button" data-r={id} data-d="-1" aria-label="Previous">←</button><button type="button" data-r={id} data-d="1" aria-label="Next">→</button></div>
+      </div>
+    </div>
+    <div class="rail" id={id}><slot /></div>
+  </div>
+</section>

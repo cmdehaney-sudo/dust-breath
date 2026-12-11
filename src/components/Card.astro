@@ -1,0 +1,12 @@
+---
+import Art from './Art.astro';
+import { label, fmt } from '../lib/util.js';
+const { s, q = '' } = Astro.props;
+---
+<article class="card rv" data-pillar={s.pillar}>
+  <Art s={s}><button type="button" class="pbtn" data-play={s.id} data-q={q} aria-label={`Play the short: ${s.title}`}>Short</button></Art>
+  <span class="lab">{label(s)}</span>
+  <h3 class="h ttl"><a class="stretch" href={`/story/${s.id}`}>{s.title}</a></h3>
+  <p>{s.summary}</p>
+  <div class="meta">{s.pillar} · {fmt(s.date)}</div>
+</article>
