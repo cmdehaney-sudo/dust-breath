@@ -6,94 +6,103 @@ import Rail from './Rail.astro';
 import Verse from './Verse.astro';
 import Newsletter from './Newsletter.astro';
 import { SECTIONS, SERIES } from '../data/site.js';
-import { slug, fmt, short, mins, label, ser, BRAND, TRAILERS } from '../lib/util.js';
+import { slug, fmt, mins, label, BRAND, TRAILERS } from '../lib/util.js';
 const { list } = Astro.props;
 const lead = list[0];
-const latest = list.slice(lead ? 1 : 0, lead ? 9 : 8);
+const film = lead || BRAND;
 const leadQ = (lead ? list : [BRAND, ...TRAILERS]).map((s) => s.id).join(',');
 const trailersQ = TRAILERS.map((s) => s.id).join(',');
 const vids = list.length ? list : TRAILERS;
 const vidsQ = vids.map((s) => s.id).join(',');
 const allQ = list.map((s) => s.id).join(',');
-const ff = list.find((s) => s.series === 'Faith Fuel');
-const film = lead || BRAND;
+const feat = list[1];
+const latest = list.slice(2, 7);
+const rest = list.slice(1);
 ---
-<div class="wrap">
-  <div class="top">
-    <div class="lead">
-      <div class="film" data-film={film.id} data-play={film.id} data-q={leadQ} role="button" tabindex="0" aria-label={`Play: ${film.title}`}>
-        <canvas aria-hidden="true"></canvas>
-        <div class="bar"><span class="live">{lead ? 'Lead story · Short' : 'Now showing'}</span><span class="pbtn" aria-hidden="true">Play full screen</span></div>
-        <div class="prog"></div>
+<section class="lead" data-film={film.id} data-play={film.id} data-q={leadQ} role="button" tabindex="0" aria-label={`Play: ${film.title}`}>
+  <canvas aria-hidden="true"></canvas>
+  <div class="ov">
+    <div class="wrap">
+      <div>
+        {lead ? (
+          <>
+            <span class="k"><b>{label(lead)}</b> · {fmt(lead.date)} · {mins(lead)} min read</span>
+            <h1 class="d"><a href={`/story/${lead.id}`}>{lead.title}</a></h1>
+            <p>{lead.summary}</p>
+          </>
+        ) : (
+          <>
+            <span class="k"><b>Issue one</b> · In the edit</span>
+            <h1 class="d">Stories worth <em>your attention.</em></h1>
+            <p>Sport, culture, music, life and faith, from London. The first stories are on their way.</p>
+          </>
+        )}
       </div>
-      {lead ? (
-        <>
-          <span class="lab" style="margin-top:16px">{label(lead)}</span>
-          <h1 class="h ttl" style="margin-top:8px"><a href={`/story/${lead.id}`}>{lead.title}</a></h1>
-          <p class="sf">{lead.summary}</p>
-          <div class="meta">{lead.pillar} · {fmt(lead.date)} · {mins(lead)} min read</div>
-        </>
-      ) : (
-        <>
-          <h1 class="h ttl" style="font-size:clamp(38px,6vw,84px);margin:18px 0 12px">Stories worth your attention.</h1>
-          <p class="sf" style="font-size:19px;margin:0">The first stories are on their way. Join the Letter to hear when they land.</p>
-        </>
-      )}
+      <span class="watch"><i></i>{lead ? 'Watch the short' : 'Play the film'}</span>
     </div>
-    <aside class="latest">
-      <h2 class="h">Latest <small>{list.length ? `${list.length} stories` : ''}</small></h2>
-      {latest.length ? latest.map((s) => (
-        <a class="row" href={`/story/${s.id}`}><time datetime={s.date}>{short(s.date)}</time><div><span class="ttl">{s.title}</span><span class="meta">{s.pillar}{ser(s) ? ' · ' + ser(s) : ''}</span></div></a>
-      )) : <div class="empty">New stories appear here as soon as they're published.</div>}
-    </aside>
   </div>
-</div>
-
-<Rail id="sr" title="The series" sub="Our recurring formats. Tap a trailer.">
-  {SERIES.map((x) => {
-    const c = list.filter((s) => s.series === x.n).length;
-    const t = TRAILERS.find((y) => y.title === x.n);
-    return (
-      <div class="ser card rv" style="border:0;padding:0">
-        <Art s={{ id: x.n, pillar: x.p }} word={x.n.split(' ')[0]}>
-          <div class="h">{x.n}</div>
-          <button type="button" class="pbtn" data-play={t.id} data-q={trailersQ} style="top:12px;bottom:auto" aria-label={`Play the ${x.n} trailer`}>Trailer</button>
-        </Art>
-        <p><a class="stretch" href={`/series/${slug(x.n)}`}>{x.d}</a></p>
-        {c > 0 && <div class="n">{c} {c > 1 ? 'stories' : 'story'}</div>}
-      </div>
-    );
-  })}
-</Rail>
-
-<Rail id="vr" title="Shorts" sub={list.length ? 'Every story, in fifteen seconds. Tap to play.' : 'Series trailers. Tap to play.'} cls="vband">
-  {vids.map((s) => <VCard s={s} q={vidsQ} />)}
-</Rail>
-
-<section class="wrap" id="stories-grid">
-  <div class="sh"><h2 class="h">All stories</h2></div>
-  <div class="filters" role="group" aria-label="Filter stories">
-    {['All', ...SECTIONS].map((x, i) => <button type="button" data-f={x} aria-pressed={i === 0 ? 'true' : 'false'}>{x}</button>)}
-  </div>
-  <div class="grid" id="grid">
-    {list.length ? list.map((s) => <Card s={s} q={allQ} />) : <div class="none">The first stories are being made. Check back soon.</div>}
-    {list.length > 0 && <div class="none" id="grid-none" hidden>No stories in this section yet.</div>}
-  </div>
+  <div class="prog"></div>
 </section>
 
-{ff && (
+{list.length > 1 && (
   <section class="wrap">
-    <div class="spot rv">
-      <Art s={ff}><button type="button" class="pbtn" data-play={ff.id} data-q={ff.id}>Watch the short</button></Art>
-      <div class="tx">
-        <span class="lab">Faith Fuel spotlight</span>
-        <h2 class="h ttl"><a href={`/story/${ff.id}`}>{ff.title}</a></h2>
-        <p class="sf serif">{ff.summary}</p>
-        {ff.scripture && <div class="meta"><b style="color:var(--ink)">{ff.scripture}</b></div>}
-        <a class="btn" style="align-self:start" href={`/story/${ff.id}`}>Read the story</a>
+    <div class="sh rv"><h2 class="d">The <em>Edit</em></h2><p>What we're reading, watching and arguing about this week.</p></div>
+    <div class="edit">
+      <article class="feat rv">
+        <Art s={feat}><button type="button" class="pbtn" data-play={feat.id} data-q={allQ}>Watch</button></Art>
+        <span class="k c" style="display:block;margin-top:22px">{label(feat)}</span>
+        <h3 class="d"><a class="stretch" href={`/story/${feat.id}`}><span class="ul">{feat.title}</span></a></h3>
+        <p>{feat.summary}</p>
+        <div class="meta">{fmt(feat.date)} · {mins(feat)} min read</div>
+      </article>
+      <div class="side-list rv">
+        <span class="k" style="display:block;padding-bottom:14px">Latest</span>
+        <div class="latest">
+          {latest.length ? latest.map((s) => (
+            <a class="row" href={`/story/${s.id}`}>
+              <div><span class="k c">{label(s)}</span><span class="d"><span class="ul">{s.title}</span></span><span class="meta" style="display:block;margin-top:8px">{fmt(s.date)}</span></div>
+              <Art s={s} />
+            </a>
+          )) : <div class="empty">More stories land here as they're published.</div>}
+        </div>
       </div>
     </div>
   </section>
 )}
+
+<Rail id="vr" title="Shorts" sub={list.length ? 'Every story in fifteen seconds.' : 'Series trailers, while issue one is made.'} cls="vband">
+  {vids.map((s) => <VCard s={s} q={vidsQ} />)}
+</Rail>
+
+<section class="wrap">
+  <div class="sh rv"><h2 class="d">The <em>Series</em></h2><p>Our recurring formats.</p></div>
+  <div class="series">
+    {SERIES.map((x) => {
+      const c = list.filter((s) => s.series === x.n).length;
+      const t = TRAILERS.find((y) => y.title === x.n);
+      return (
+        <div class="srow rv">
+          <a class="stretch" href={`/series/${slug(x.n)}`} style="position:static"><span class="d">{x.n}</span>{c > 0 && <span class="meta n">{c} {c > 1 ? 'stories' : 'story'}</span>}</a>
+          <p>{x.d}</p>
+          <button type="button" class="tr" data-play={t.id} data-q={trailersQ} aria-label={`Play the ${x.n} trailer`}>Trailer</button>
+        </div>
+      );
+    })}
+  </div>
+</section>
+
+{rest.length > 0 && (
+  <section class="wrap" id="stories-grid">
+    <div class="sh rv"><h2 class="d">All <em>stories</em></h2></div>
+    <div class="filters" role="group" aria-label="Filter stories">
+      {['All', ...SECTIONS].map((x, i) => <button type="button" data-f={x} aria-pressed={i === 0 ? 'true' : 'false'}>{x}</button>)}
+    </div>
+    <div class="grid" id="grid">
+      {list.map((s) => <Card s={s} q={allQ} />)}
+      <div class="none" id="grid-none" hidden>Nothing in this section yet.</div>
+    </div>
+  </section>
+)}
+
 <Verse s={lead} />
 <Newsletter />

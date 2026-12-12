@@ -4,18 +4,15 @@ const { s, word, eager = false } = Astro.props;
 const h = hash(s.id || s.title || 'x');
 const p = pillarOf(s);
 const img = safeImg(s.image);
-const size = 40 + (h % 45), x = (h >> 3) % 70, y = (h >> 7) % 50;
-const ring = (h >> 11) % 2 ? `border:${2 + (h % 5)}px solid currentColor;background:transparent` : `background:currentColor;opacity:.9`;
+const size = 55 + (h % 30), x = 50 - size / 2 + (((h >> 3) % 30) - 15), y = 50 - size / 2 + (((h >> 7) % 24) - 12);
 ---
 <div class="art" data-p={p}>
   {img ? (
     <img class="ph" src={img} alt={s.imageAlt || ''} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   ) : (
     <div class="in">
-      <div class="ln" style={`top:${18 + (h % 30)}%`}></div>
-      <div class="ln" style={`top:${52 + ((h >> 5) % 30)}%`}></div>
-      <div class="orb" style={`width:${size}%;aspect-ratio:1;left:${x}%;top:${y - 10}%;${ring};animation-delay:-${h % 9}s`}></div>
-      <div class="wd" style={`animation-delay:-${h % 14}s`}>{word || p}</div>
+      <div class="orb" style={`width:${size}%;aspect-ratio:1;left:${x}%;top:${y}%;animation-delay:-${h % 9}s`}></div>
+      <div class="wd">{word || p}</div>
     </div>
   )}
   {s.scripture && !img && <span class="ref">{s.scripture}</span>}

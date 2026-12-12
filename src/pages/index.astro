@@ -3,6 +3,6 @@ import Base from '../layouts/Base.astro';
 import Home from '../components/Home.astro';
 import { STORIES, BRAND, TRAILERS } from '../lib/util.js';
 ---
-<Base current="home" shorts={[...STORIES, BRAND, ...TRAILERS]}>
+<Base home current="home" shorts={[...STORIES, BRAND, ...TRAILERS]}>
   <Home list={STORIES} />
 </Base>

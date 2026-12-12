@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import { SECTIONS, SERIES, TAGLINE, ABOUT } from '../data/site.js';
 import { slug, shortData, STORIES } from '../lib/util.js';
-const { title = '', description = ABOUT, image = '', current = '', shorts = [], noindex = false, banner = '', ticker = STORIES, type = 'website' } = Astro.props;
+const { home = false, title = '', description = ABOUT, image = '', current = '', shorts = [], noindex = false, banner = '', ticker = STORIES, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | DUST + BREATH` : `DUST + BREATH | ${TAGLINE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image || '/og.png', Astro.site);
@@ -27,25 +27,28 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#22231F" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="DUST + BREATH" href="/rss.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
 </head>
-<body>
+<body class={home ? 'home' : ''}>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="tick" aria-hidden="true"><div>{[...tick, ...tick].map((t) => (<><span>{t}</span><b>+</b></>))}</div></div>
-  <header>
-    <div class="wrap hd">
+  <div class="strip"><div class="wrap"><span class="meta" id="today">London</span><span class="meta hide-s">{TAGLINE}</span><a class="meta" href="/letter">The Letter, every Friday</a></div></div>
+  {home && (
+    <div class="mast"><a href="/" aria-label="DUST + BREATH home">Dust <i>+</i> Breath</a><p class="k">Culture · Faith · The human experience</p></div>
+  )}
+  <header class="nav" id="hdr">
+    <div class="wrap">
       <a class="mark" href="/" aria-label="DUST + BREATH home">Dust <i>+</i> Breath</a>
       <nav class="main" aria-label="Sections">
         {SECTIONS.map((x) => <a href={`/${slug(x)}`} class={current === slug(x) ? 'cur' : ''}>{x}</a>)}
         <a href="/shorts" class={current === 'shorts' ? 'cur' : ''}>Shorts</a>
       </nav>
-      <a class="btn" href="/letter">Get the Letter</a>
+      <a class="cta" href="/letter">Subscribe</a>
     </div>
   </header>
   {banner && <div class="sample">{banner}</div>}
@@ -54,12 +57,12 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     <div class="wrap">
       <p class="fm">Dust <i>+</i> Breath</p>
       <div class="fcols">
-        <div><p class="serif">{TAGLINE}</p><p>{ABOUT}</p></div>
-        <div><h4>Sections</h4>{SECTIONS.map((x) => <a href={`/${slug(x)}`}>{x}</a>)}<a href="/shorts">Shorts</a></div>
-        <div><h4>Series</h4>{SERIES.map((x) => <a href={`/series/${slug(x.n)}`}>{x.n}</a>)}</div>
-        <div><h4>Company</h4><a href="/about">About</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a></div>
+        <div><p class="voice">{TAGLINE}</p><p>{ABOUT}</p></div>
+        <div><h4 class="k">Sections</h4>{SECTIONS.map((x) => <a href={`/${slug(x)}`}>{x}</a>)}<a href="/shorts">Shorts</a></div>
+        <div><h4 class="k">Series</h4>{SERIES.map((x) => <a href={`/series/${slug(x.n)}`}>{x.n}</a>)}</div>
+        <div><h4 class="k">Company</h4><a href="/about">About</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a></div>
       </div>
-      <div class="fbase"><span>© {new Date().getFullYear()} DUST + BREATH. Digital identity: DUSTANDBREATH.</span><span>Genesis 2:7</span></div>
+      <div class="fbase meta"><span>© {new Date().getFullYear()} DUST + BREATH. Digital identity: DUSTANDBREATH.</span><span>Genesis 2:7</span></div>
     </div>
   </footer>
   <script type="application/json" id="shorts-data" set:html={json}></script>

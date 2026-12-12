@@ -18,26 +18,26 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArti
 <Base title={s.title} description={s.standfirst || s.summary} image={safeImg(s.image)} type="article" current={slug(s.pillar || '')} shorts={[s, ...more]}>
   <script type="application/ld+json" set:html={ld}></script>
   <article>
+    <header class="ahead">
+      <a class="k c back" href={`/${slug(s.pillar || '')}`}>{label(s)}</a>
+      <h1 class="d">{s.title}</h1>
+      <p class="sf">{s.standfirst || s.summary}</p>
+      <div class="byl meta"><span>By {s.byline || 'DUST + BREATH'}</span><time datetime={s.date}>{fmt(s.date)}</time><span>{mins(s)} min read</span></div>
+    </header>
     <div class="ahero">
-      <Art s={s} eager><span class="lab on">{label(s)}</span><button type="button" class="pbtn" data-play={s.id} data-q={q}>Watch the short</button></Art>
+      <Art s={s} eager><button type="button" class="pbtn" data-play={s.id} data-q={q}>Watch the short</button></Art>
     </div>
-    <div class="art-in">
-      <a class="back" href={`/${slug(s.pillar || '')}`}>← {s.pillar}</a>
-      <h1 class="h ttl">{s.title}</h1>
-      <p class="sf serif">{s.standfirst || s.summary}</p>
-      <div class="byl"><b>{s.byline || 'DUST + BREATH'}</b><time datetime={s.date}>{fmt(s.date)}</time><span>{mins(s)} min read</span><span>{s.pillar}{ser(s) ? ' · ' + ser(s) : ''}</span></div>
-      <div class="abody">
-        <div class="txt">
-          {paras.length ? paras.map((p) => <p>{p}</p>) : <div class="note">The full DUST + BREATH piece on this is in the edit. Until then, read the original report below.</div>}
-          {s.scripture && <div class="pq">{s.scripture}<cite><a href={bibleUrl(s.scripture)} rel="noopener">Read the passage →</a></cite></div>}
-          <div class="src"><b>Source:</b> {s.source}{s.sourceDate ? ', ' + fmt(s.sourceDate) : ''}. {src && <a href={src} rel="noopener">Read the original</a>}{s.imageCredit && <><br /><b>Photo:</b> {s.imageCredit}</>}</div>
-        </div>
-        <aside class="side"><h3>Watch the short</h3><VCard s={s} q={q} /></aside>
+    <div class="abody">
+      <div class="txt">
+        {paras.length ? paras.map((p) => <p>{p}</p>) : <p class="note">The full DUST + BREATH piece on this is in the edit. Until then, read the original report below.</p>}
+        {s.scripture && <div class="pq">{s.scripture}<cite class="k"><a href={bibleUrl(s.scripture)} rel="noopener">Read the passage</a></cite></div>}
+        <div class="src"><span class="k">Source</span><br />{s.source}{s.sourceDate ? ', ' + fmt(s.sourceDate) : ''}. {src && <a href={src} rel="noopener">Read the original</a>}{s.imageCredit && <><br />Photograph: {s.imageCredit}</>}</div>
       </div>
+      <aside class="side"><h3 class="k">Watch the short</h3><VCard s={s} q={q} /></aside>
     </div>
   </article>
   {more.length > 0 && (
-    <section class="wrap"><div class="sh"><h2 class="h">More from {ser(s) || s.pillar}</h2></div><div class="grid">{more.map((x) => <Card s={x} q={q} />)}</div></section>
+    <section class="wrap"><div class="sh"><h2 class="d">More from <em>{ser(s) || s.pillar}</em></h2></div><div class="grid">{more.map((x) => <Card s={x} q={q} />)}</div></section>
   )}
   <Newsletter />
 </Base>
