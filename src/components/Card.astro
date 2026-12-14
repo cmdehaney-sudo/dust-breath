@@ -1,6 +1,6 @@
 ---
 import Art from './Art.astro';
-import { label, fmt } from '../lib/util.js';
+import { label, fmt, ytId } from '../lib/util.js';
 const { s, q = '' } = Astro.props;
 ---
 <article class="card rv" data-pillar={s.pillar}>
@@ -8,5 +8,5 @@ const { s, q = '' } = Astro.props;
   <span class="k c">{label(s)}</span>
   <h3 class="d"><a class="stretch" href={`/story/${s.id}`}><span class="ul">{s.title}</span></a></h3>
   <p>{s.summary}</p>
-  <div class="meta">{fmt(s.date)}</div>
+  <div class="meta">{fmt(s.date)}{ytId(s.youtube) && <span class="vid"> · Video</span>}</div>
 </article>

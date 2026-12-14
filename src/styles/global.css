@@ -267,3 +267,12 @@ footer .fm i{font-style:normal;color:var(--clay);font-weight:400}
 .mast i{font-weight:500}
 .strip .meta{white-space:nowrap}
 @media(max-width:600px){.strip .meta{font-size:10px}.strip a.meta{display:none}.strip .wrap{justify-content:center}}
+
+/* Official YouTube embed: loads only when the reader presses play (privacy-enhanced mode) */
+.yt{margin:40px 0}
+.yt .ytf,.yt iframe{display:block;position:relative;width:100%;aspect-ratio:16/9;border:0;padding:0;background:var(--ink,#111);cursor:pointer;overflow:hidden}
+.yt .ytf img{width:100%;height:100%;object-fit:cover;opacity:.88;transition:opacity .4s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.yt .ytf:hover img{opacity:1;transform:scale(1.02)}
+.yt .ytp{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.25)}
+.yt .ytp::after{content:"";position:absolute;left:29px;top:23px;border-style:solid;border-width:13px 0 13px 20px;border-color:transparent transparent transparent #fff}
+.yt figcaption{margin-top:10px;opacity:.7}

@@ -13,6 +13,8 @@ export const pillarOf = (s) => (SECTIONS.includes(s.pillar) ? s.pillar : 'Faith'
 export const safeUrl = (u) => (/^https:\/\//i.test(u || '') ? u : '');
 export const safeImg = (u) => (/^(https:\/\/|\/images\/)/i.test(u || '') ? u : '');
 export const safeVid = (u) => (/^(https:\/\/|\/video\/)/i.test(u || '') && /\.(mp4|webm)(\?|$)/i.test(u) ? u : '');
+// Official YouTube video: accepts an 11-character id or a youtube.com / youtu.be link.
+export const ytId = (u) => { const v = String(u || '').trim(); if (/^[\w-]{11}$/.test(v)) return v; const m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(v); return m ? m[1] : ''; };
 export const bibleUrl = (r) => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(String(r).replace(/–/g, '-')) + '&version=NIVUK';
 
 // Only stories the newsroom marked verified ever reach this file (the sync filters them).

@@ -4,7 +4,7 @@ import Art from '../../components/Art.astro';
 import Card from '../../components/Card.astro';
 import VCard from '../../components/VCard.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { STORIES, slug, fmt, mins, label, ser, safeUrl, safeImg, bibleUrl } from '../../lib/util.js';
+import { STORIES, slug, fmt, mins, label, ser, safeUrl, safeImg, bibleUrl, ytId } from '../../lib/util.js';
 export function getStaticPaths() {
   return STORIES.map((s) => ({ params: { id: s.id }, props: { s } }));
 }
@@ -13,6 +13,8 @@ const paras = String(s.body || '').split(/\n\s*\n/).map((t) => t.trim()).filter(
 const more = STORIES.filter((x) => x.id !== s.id && (ser(s) ? x.series === s.series : x.pillar === s.pillar)).slice(0, 3);
 const q = [s, ...more].map((x) => x.id).join(',');
 const src = safeUrl(s.sourceUrl);
+const yt = ytId(s.youtube);
+const creditUrl = safeUrl(s.imageCreditUrl);
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: s.title, description: s.summary, datePublished: s.date, articleSection: s.pillar, image: safeImg(s.image) ? [new URL(s.image, Astro.site).href] : undefined, author: { '@type': 'Organization', name: s.byline || 'DUST + BREATH' }, publisher: { '@type': 'Organization', name: 'DUST + BREATH' } }).replace(/</g, '\\u003c');
 ---
 <Base title={s.title} description={s.standfirst || s.summary} image={safeImg(s.image)} type="article" current={slug(s.pillar || '')} shorts={[s, ...more]}>
@@ -30,8 +32,17 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArti
     <div class="abody">
       <div class="txt">
         {paras.length ? paras.map((p) => <p>{p}</p>) : <p class="note">The full DUST + BREATH piece on this is in the edit. Until then, read the original report below.</p>}
+        {yt && (
+          <figure class="yt">
+            <button type="button" class="ytf" data-yt={yt} aria-label={`Play video: ${s.title}`}>
+              <img src={`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" />
+              <span class="ytp" aria-hidden="true"></span>
+            </button>
+            <figcaption class="k">Video: {s.source}, on YouTube</figcaption>
+          </figure>
+        )}
         {s.scripture && <div class="pq">{s.scripture}<cite class="k"><a href={bibleUrl(s.scripture)} rel="noopener">Read the passage</a></cite></div>}
-        <div class="src"><span class="k">Source</span><br />{s.source}{s.sourceDate ? ', ' + fmt(s.sourceDate) : ''}. {src && <a href={src} rel="noopener">Read the original</a>}{s.imageCredit && <><br />Photograph: {s.imageCredit}</>}</div>
+        <div class="src"><span class="k">Source</span><br />{s.source}{s.sourceDate ? ', ' + fmt(s.sourceDate) : ''}. {src && <a href={src} rel="noopener">Read the original</a>}{s.imageCredit && <><br />Photograph: {creditUrl ? <a href={creditUrl} rel="noopener">{s.imageCredit}</a> : s.imageCredit}</>}</div>
       </div>
       <aside class="side"><h3 class="k">Watch the short</h3><VCard s={s} q={q} /></aside>
     </div>
@@ -40,4 +51,17 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArti
     <section class="wrap"><div class="sh"><h2 class="d">More from <em>{ser(s) || s.pillar}</em></h2></div><div class="grid">{more.map((x) => <Card s={x} q={q} />)}</div></section>
   )}
   <Newsletter />
+  <script is:inline>
+    document.querySelectorAll('.ytf').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-yt'); if (!/^[\w-]{11}$/.test(id)) return;
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        f.title = b.getAttribute('aria-label') || 'Video';
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+        b.replaceWith(f);
+      });
+    });
+  </script>
 </Base>
