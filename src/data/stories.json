@@ -10,7 +10,11 @@
     "pillar": "Stories",
     "series": "The Big Read",
     "scripture": "Matthew 5:14–16",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1599059813005-11265ba4b4ce?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "Volunteers sorting donated tins of food",
+    "imageCredit": "Photo: Joel Muniz / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@jmuniz?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261216-christingle-young",
@@ -23,7 +27,11 @@
     "pillar": "Culture",
     "series": "Look Again",
     "scripture": "John 8:12",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1637184977742-619e2aed9bbb?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A christingle: an orange with a lit candle, held at a candlelit service",
+    "imageCredit": "Photo: Al Elmes / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@alelmes?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261215-church-fires",
@@ -36,7 +44,11 @@
     "pillar": "Stories",
     "series": "Look Again",
     "scripture": "1 Peter 2:5",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1678043006471-c48162fe6cde?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "An old stone church with a bell tower (library photo, not one of the churches named)",
+    "imageCredit": "Photo: Casey Lovegrove / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@clovegrove7?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261215-jazz-carols",
@@ -49,7 +61,11 @@
     "pillar": "Music",
     "series": "Behold",
     "scripture": "Psalm 96:1",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1415201364774-f6f0bb35f28f?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A musician playing the saxophone",
+    "imageCredit": "Photo: Jens Thekkeveettil / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@jensth?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261215-redress-scheme",
@@ -62,7 +78,11 @@
     "pillar": "Faith",
     "series": "Good Question",
     "scripture": "Luke 19:8",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1476900164809-ff19b8ae5968?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "Rows of lit candles in the dark",
+    "imageCredit": "Photo: Mike Labrum / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@labrum777?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261214-daughter-evangelical",
@@ -75,7 +95,11 @@
     "pillar": "Life",
     "series": "Good Question",
     "scripture": "Luke 15:20",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1526894826544-0f81b0a5796d?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A closed white book beside a green plant",
+    "imageCredit": "Photo: Olia Gozha / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@olia?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261214-moth-cardinal",
@@ -88,7 +112,11 @@
     "pillar": "Faith",
     "series": "Behold",
     "scripture": "Mark 10:43–45",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1519491050282-cf00c82424b4?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A church interior with wooden pews (library photo)",
+    "imageCredit": "Photo: Debby Hudson / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@hudsoncrafted?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "r-20261212-ballers-in-god",
@@ -101,7 +129,11 @@
     "pillar": "Sport",
     "series": "The Big Read",
     "scripture": "Romans 1:16",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1614632537197-38a17061c2bd?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A football on a grass pitch",
+    "imageCredit": "Photo: Janosch Jost / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@janoschphotos?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "r-20261212-pam-celebrity",
@@ -114,7 +146,11 @@
     "pillar": "Faith",
     "series": "Good Question",
     "scripture": "1 Corinthians 3:5–7",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1477281765962-ef34e8bb0967?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A crowd with hands raised at a worship gathering",
+    "imageCredit": "Photo: Edwin Andrade / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@theunsteady5?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "r-20261212-quiet-revival",
@@ -127,7 +163,11 @@
     "pillar": "Faith",
     "series": "Look Again",
     "scripture": "1 Kings 19:11–12",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1704908327992-b8f27bcbdfa3?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "Wooden pews and stained glass inside a church",
+    "imageCredit": "Photo: Alex Moliski / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@alexmoliski?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261211-brian-wren",
@@ -140,7 +180,11 @@
     "pillar": "Music",
     "series": "Behold",
     "scripture": "Colossians 3:16",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1536777525605-e146b6cef617?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "A copy of Hymns of Faith",
+    "imageCredit": "Photo: Kelly Sikkema / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@kellysikkema?utm_source=dust_breath&utm_medium=referral"
   },
   {
     "id": "a-20261211-lords-young-people",
@@ -153,6 +197,10 @@
     "pillar": "Faith",
     "series": "Good Question",
     "scripture": "Mark 10:14",
-    "social": false
+    "social": false,
+    "image": "https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=1600&q=80&auto=format&fit=crop",
+    "imageAlt": "Big Ben and the Houses of Parliament, London",
+    "imageCredit": "Photo: Marcin Nowak / Unsplash",
+    "imageCreditUrl": "https://unsplash.com/@marcin?utm_source=dust_breath&utm_medium=referral"
   }
 ]
