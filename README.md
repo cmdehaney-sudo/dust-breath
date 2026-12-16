@@ -9,7 +9,10 @@ Story fields used: `id, date, title, summary, source, sourceUrl, sourceDate, pil
 
 ## Settings (Vercel → Project → Settings → Environment Variables)
 - `SITE_URL` your domain, e.g. `https://dustandbreath.com`
-- `PUBLIC_NEWSLETTER_ACTION` your newsletter provider's form URL (until set, the form says sign-ups open at launch)
+- `PUBLIC_NEWSLETTER_ACTION` your newsletter provider's form URL, e.g. `https://buttondown.com/api/emails/embed-subscribe/<username>` (until set, the form says sign-ups open at launch)
+- `PUBLIC_NEWSLETTER_FIELD` only if the provider's email field isn't called `email` (Kit: `email_address`)
+- `PUBLIC_NEWSLETTER_PROVIDER` the provider's name for the privacy notice, e.g. `Buttondown`
+- `PUBLIC_CONTACT_EMAIL` the address shown on the privacy page for data requests
 
 ## Pages
 `/` home · `/sport` `/culture` `/music` `/life` `/faith` `/stories` · `/series/<name>` · `/story/<id>` · `/shorts` · `/about` `/standards` `/letter` `/privacy` · `/rss.xml` · `/sitemap-index.xml` · `/preview` (layout with sample content, not indexed)

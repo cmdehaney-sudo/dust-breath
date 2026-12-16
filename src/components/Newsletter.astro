@@ -1,6 +1,9 @@
 ---
-// Set PUBLIC_NEWSLETTER_ACTION in Vercel to your newsletter provider's form URL (e.g. Beehiiv embed/subscribe URL).
+// Set PUBLIC_NEWSLETTER_ACTION in Vercel to your newsletter provider's form URL,
+// e.g. Buttondown: https://buttondown.com/api/emails/embed-subscribe/<your-username>
+// If the provider names the email field differently (Kit uses email_address), set PUBLIC_NEWSLETTER_FIELD.
 const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION || '';
+const field = import.meta.env.PUBLIC_NEWSLETTER_FIELD || 'email';
 ---
 <section class="wrap" id="letter-block">
   <div class="nl rv">
@@ -8,7 +11,8 @@ const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION || '';
     <div>
       <p style="font-size:18px;margin:0;max-width:40ch">The Letter lands every Friday: the week's best stories and one verse to carry with you.</p>
       <form class="nlf" method="post" action={action || undefined} target={action ? '_blank' : undefined} data-live={action ? '1' : ''} novalidate>
-        <label><span class="skip">Email address</span><input name="email" type="email" autocomplete="email" placeholder="Your email address" required /></label>
+        <label><span class="skip">Email address</span><input name={field} type="email" autocomplete="email" placeholder="Your email address" required /></label>
+        {action && <input type="hidden" name="embed" value="1" />}
         <button class="btn" type="submit">Subscribe →</button>
       </form>
       <small>I agree that DUST + BREATH may store the details I provide to respond to me. See the <a href="/privacy" style="text-decoration:underline">privacy notice</a>.</small>
