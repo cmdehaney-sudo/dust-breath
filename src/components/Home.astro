@@ -6,7 +6,7 @@ import Rail from './Rail.astro';
 import Verse from './Verse.astro';
 import Newsletter from './Newsletter.astro';
 import { SECTIONS, SERIES } from '../data/site.js';
-import { slug, fmt, mins, label, BRAND, TRAILERS } from '../lib/util.js';
+import { slug, fmt, mins, label, BRAND, TRAILERS, safeImg, imgSrc, imgSet, dekOf } from '../lib/util.js';
 const { list } = Astro.props;
 const lead = list[0];
 const film = lead || BRAND;
@@ -18,8 +18,12 @@ const allQ = list.map((s) => s.id).join(',');
 const feat = list[1];
 const latest = list.slice(2, 7);
 const rest = list.slice(1);
+const picks = (list.length > 8 ? list.slice(7, 12) : list.slice(1, 6));
+const leadImg = lead ? safeImg(lead.image) : '';
+const packs = SECTIONS.map((x) => ({ x, items: list.filter((s) => s.pillar === x).slice(0, 3) })).filter((p) => p.items.length);
 ---
 <section class="lead" data-film={film.id} data-play={film.id} data-q={leadQ} role="button" tabindex="0" aria-label={`Play: ${film.title}`}>
+  {leadImg && <img class="leadimg" src={imgSrc(leadImg, 1600)} srcset={imgSet(leadImg) || undefined} sizes="100vw" alt={lead.imageAlt || ''} fetchpriority="high" decoding="async" />}
   <canvas aria-hidden="true"></canvas>
   <div class="ov">
     <div class="wrap">
@@ -28,7 +32,7 @@ const rest = list.slice(1);
           <>
             <span class="k"><b>{label(lead)}</b> · {fmt(lead.date)} · {mins(lead)} min read</span>
             <h1 class="d"><a href={`/story/${lead.id}`}>{lead.title}</a></h1>
-            <p>{lead.summary}</p>
+            <p>{dekOf(lead)}</p>
           </>
         ) : (
           <>
@@ -49,10 +53,10 @@ const rest = list.slice(1);
     <div class="sh rv"><h2 class="d">The <em>Edit</em></h2><p>What we're reading, watching and arguing about this week.</p></div>
     <div class="edit">
       <article class="feat rv">
-        <Art s={feat}><button type="button" class="pbtn" data-play={feat.id} data-q={allQ}>Watch</button></Art>
+        <Art s={feat} sizes="(max-width: 900px) 100vw, 55vw"><button type="button" class="pbtn" data-play={feat.id} data-q={allQ}>Watch</button></Art>
         <span class="k c" style="display:block;margin-top:22px">{label(feat)}</span>
         <h3 class="d"><a class="stretch" href={`/story/${feat.id}`}><span class="ul">{feat.title}</span></a></h3>
-        <p>{feat.summary}</p>
+        <p>{dekOf(feat)}</p>
         <div class="meta">{fmt(feat.date)} · {mins(feat)} min read</div>
       </article>
       <div class="side-list rv">
@@ -61,11 +65,30 @@ const rest = list.slice(1);
           {latest.length ? latest.map((s) => (
             <a class="row" href={`/story/${s.id}`}>
               <div><span class="k c">{label(s)}</span><span class="d"><span class="ul">{s.title}</span></span><span class="meta" style="display:block;margin-top:8px">{fmt(s.date)}</span></div>
-              <Art s={s} />
+              <Art s={s} sizes="92px" />
             </a>
           )) : <div class="empty">More stories land here as they're published.</div>}
         </div>
       </div>
+    </div>
+  </section>
+)}
+
+{picks.length > 2 && (
+  <section class="picks">
+    <div class="wrap">
+      <div class="sh rv"><h2 class="d">Editor's <em>picks</em></h2><p>Chosen by the editor. Read these first.</p></div>
+      <ol class="plist">
+        {picks.map((s, i) => (
+          <li class="rv">
+            <a href={`/story/${s.id}`}>
+              <span class="num d">{i + 1}</span>
+              <span class="pt"><span class="k c">{label(s)}</span><span class="d"><span class="ul">{s.title}</span></span></span>
+              <Art s={s} sizes="(max-width: 700px) 30vw, 160px" />
+            </a>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 )}
@@ -91,18 +114,22 @@ const rest = list.slice(1);
   </div>
 </section>
 
-{rest.length > 0 && (
-  <section class="wrap" id="stories-grid">
-    <div class="sh rv"><h2 class="d">All <em>stories</em></h2></div>
-    <div class="filters" role="group" aria-label="Filter stories">
-      {['All', ...SECTIONS].map((x, i) => <button type="button" data-f={x} aria-pressed={i === 0 ? 'true' : 'false'}>{x}</button>)}
-    </div>
-    <div class="grid" id="grid">
-      {list.map((s) => <Card s={s} q={allQ} />)}
-      <div class="none" id="grid-none" hidden>Nothing in this section yet.</div>
+{packs.map(({ x, items }) => (
+  <section class="wrap pack">
+    <div class="sh rv"><h2 class="d"><a href={`/${slug(x)}`}>{x}</a></h2><a class="k more" href={`/${slug(x)}`}>All {x} stories →</a></div>
+    <div class={`pk n${items.length}`}>
+      {items.map((s, i) => (
+        <article class={`card rv ${i === 0 ? 'big' : ''}`} data-pillar={s.pillar}>
+          <Art s={s} sizes={i === 0 ? '(max-width: 900px) 100vw, 60vw' : '(max-width: 900px) 100vw, 30vw'} />
+          <span class="k c">{label(s)}</span>
+          <h3 class="d"><a class="stretch" href={`/story/${s.id}`}><span class="ul">{s.title}</span></a></h3>
+          {i === 0 && <p>{dekOf(s)}</p>}
+          <div class="meta">{fmt(s.date)} · {mins(s)} min read</div>
+        </article>
+      ))}
     </div>
   </section>
-)}
+))}
 
 <Verse s={lead} />
 <Newsletter />

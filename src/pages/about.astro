@@ -1,6 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
+import { MASTHEAD, EDITOR } from '../data/site.js';
 ---
-<Base title="About">
-  <div class="page"><h1 class="d">About</h1><p class="voice" style="font-size:30px;line-height:1.2">Made of dust. Given breath.</p><p>DUST + BREATH is an independent Christian publication for culture, faith and the human experience. We cover sport, culture, music, life and faith for a generation that wants stories worth its attention.</p><p>Faith is our point of view, not a disclaimer. London-born, read everywhere.</p></div>
+<Base title="About" description="DUST + BREATH is an independent Christian publication for culture, faith and the human experience, from London.">
+  <div class="page">
+    <span class="k c">About</span>
+    <h1 class="d">Made of dust. <em>Given breath.</em></h1>
+    <p>DUST + BREATH is an independent Christian publication for culture, faith and the human experience. We cover sport, culture, music, life and faith for a generation that wants stories worth its attention.</p>
+    <p>Faith is our point of view, not a disclaimer. We lead with the human story, then ask what it means. London-born, read everywhere.</p>
+    <h3 class="k c">Who we are</h3>
+    <p>DUST + BREATH is edited by {EDITOR}. Every story is checked against its source before it is published. Read our <a href="/standards" class="ul" style="background-size:100% 1px">editorial standards</a> or see the full <a href="/masthead" class="ul" style="background-size:100% 1px">masthead</a>.</p>
+    <dl class="mh">{MASTHEAD.map((m) => <div><dt class="k">{m.role}</dt><dd>{m.name}</dd></div>)}</dl>
+  </div>
 </Base>

@@ -25,3 +25,14 @@ export const TRAILERS = SERIES.map((x) => ({ id: 'trailer-' + slug(x.n), title: 
 
 // What the client-side short player needs (public fields only).
 export const shortData = (s) => ({ id: s.id, title: s.title, summary: s.summary, pillar: s.pillar, series: s.series, scripture: s.scripture, image: safeImg(s.image), video: safeVid(s.video), brand: !!s.brand, trailer: !!s.trailer, link: s.trailer ? s.link : s.brand ? '/letter' : '/story/' + s.id });
+
+// Responsive images. Unsplash serves any width from the same URL, so we ask for the size each screen needs.
+const UNSPLASH = /^https:\/\/images\.unsplash\.com\//i;
+const withW = (u, w) => { const url = new URL(u); url.searchParams.set('w', String(w)); url.searchParams.set('q', '75'); url.searchParams.set('auto', 'format'); url.searchParams.set('fit', 'crop'); return url.href; };
+export const imgSrc = (u, w = 1200) => (UNSPLASH.test(u || '') ? withW(u, w) : safeImg(u));
+export const imgSet = (u) => (UNSPLASH.test(u || '') ? [480, 800, 1200, 1600, 2000].map((w) => `${withW(u, w)} ${w}w`).join(', ') : '');
+export const iso = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || '') ? `${d}T08:00:00+00:00` : d);
+// When a story has no written standfirst, use the summary's first sentence as the dek and the rest as the opening.
+const SENT = /^(.+?[.!?])(?:["'’”]?)\s+(?=[A-Z0-9“‘"'])/;
+export const dekOf = (s) => { if (s.standfirst) return s.standfirst; const t = String(s.summary || '').trim(); const m = SENT.exec(t); return m && m[1].length >= 40 ? m[0].trim() : t; };
+export const restOf = (s) => { if (s.standfirst) return String(s.summary || '').trim(); const t = String(s.summary || '').trim(); const d = dekOf(s); return t.startsWith(d) ? t.slice(d.length).trim() : ''; };

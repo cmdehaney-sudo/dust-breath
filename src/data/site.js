@@ -20,3 +20,10 @@ export const SAMPLE = [
   { id: 's7', date: '2026-12-09', title: 'Another sample sport headline', summary: 'Standfirst for a sport piece.', pillar: 'Sport', series: 'Faith Fuel', source: 'Source name' },
   { id: 's8', date: '2026-12-09', title: 'Another sample culture headline', summary: 'Standfirst for a culture piece.', pillar: 'Culture', series: 'The Big Read', source: 'Source name' },
 ];
+
+// Masthead. Shown on the About and Masthead pages and in structured data.
+export const MASTHEAD = [
+  { role: 'Editor', name: 'L Kabia' },
+  { role: 'Founder and Publisher', name: 'Chris' },
+];
+export const EDITOR = MASTHEAD[0].name;

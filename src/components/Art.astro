@@ -1,6 +1,6 @@
 ---
-import { hash, pillarOf, safeImg } from '../lib/util.js';
-const { s, word, eager = false } = Astro.props;
+import { hash, pillarOf, safeImg, imgSrc, imgSet } from '../lib/util.js';
+const { s, word, eager = false, sizes = '(max-width: 600px) 100vw, (max-width: 980px) 50vw, 33vw' } = Astro.props;
 const h = hash(s.id || s.title || 'x');
 const p = pillarOf(s);
 const img = safeImg(s.image);
@@ -8,7 +8,7 @@ const size = 55 + (h % 30), x = 50 - size / 2 + (((h >> 3) % 30) - 15), y = 50 -
 ---
 <div class="art" data-p={p}>
   {img ? (
-    <img class="ph" src={img} alt={s.imageAlt || ''} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class="ph" src={imgSrc(img, 1200)} srcset={imgSet(img) || undefined} sizes={imgSet(img) ? sizes : undefined} alt={s.imageAlt || ''} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
   ) : (
     <div class="in">
       <div class="orb" style={`width:${size}%;aspect-ratio:1;left:${x}%;top:${y}%;animation-delay:-${h % 9}s`}></div>

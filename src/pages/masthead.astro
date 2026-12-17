@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { MASTHEAD } from '../data/site.js';
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
+---
+<Base title="Masthead" description="The people who make DUST + BREATH.">
+  <div class="page">
+    <span class="k c">Masthead</span>
+    <h1 class="d">The people behind <em>the page.</em></h1>
+    <dl class="mh">{MASTHEAD.map((m) => <div><dt class="k">{m.role}</dt><dd>{m.name}</dd></div>)}</dl>
+    <h3 class="k c">Contact the editor</h3>
+    <p>{email ? <>Story ideas, corrections and complaints: <a href={`mailto:${email}`} style="border-bottom:1px solid var(--clay)">{email}</a>.</> : <>A contact address for story ideas, corrections and complaints is coming soon.</>}</p>
+    <p>DUST + BREATH is independent and based in London. See our <a href="/standards" style="border-bottom:1px solid var(--clay)">editorial standards</a>.</p>
+  </div>
+</Base>
