@@ -383,3 +383,21 @@ body.menu-open{overflow:hidden}
 .page table{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}
 .page th,.page td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
 .page th{font:600 11px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase}
+/* Reels */
+.reels{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:clamp(30px,4vw,56px) clamp(20px,3vw,40px)}
+.reel{display:grid;gap:16px;align-content:start}
+.rframe{aspect-ratio:9/16;background:var(--ink);position:relative;overflow:hidden}
+.rframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rplay{position:absolute;inset:0;width:100%;border:0;cursor:pointer;background:linear-gradient(160deg,#22231F 0%,#555D46 100%);color:#F0EDE4;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:22px;text-align:left}
+.rplay .rn{font-size:clamp(64px,8vw,110px);line-height:.9}
+.rplay .k{border-bottom:1px solid var(--clay);padding-bottom:4px}
+.rplay:hover .k{color:var(--clay)}
+.rtext h3{font-size:24px;line-height:1.15;margin:0 0 8px}
+.rtext p{margin:0 0 10px;font-size:16px;line-height:1.55}
+.rtext .meta a{border-bottom:1px solid var(--clay)}
+.rpast{margin-top:clamp(50px,7vw,90px);border-top:1px solid var(--line);padding-top:24px}
+.rpast details{border-bottom:1px solid var(--line);padding:14px 0}
+.rpast summary{cursor:pointer;font-size:24px}
+.rpast li{padding:6px 0}
+.rnote{margin:clamp(40px,6vw,70px) 0;color:var(--grey);font-size:15px}
+.rnote a{border-bottom:1px solid var(--clay);color:var(--ink)}

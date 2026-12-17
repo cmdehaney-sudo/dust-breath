@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { REELS, tiktok, fmt, safeUrl } from '../lib/util.js';
+// Weekly picks, newest week first. Each reel is the creator's own TikTok, embedded with TikTok's player and credited.
+const weeks = [];
+for (const r of [...REELS].sort((a, b) => String(b.date).localeCompare(String(a.date)))) {
+  const w = weeks.find((x) => x.date === r.date);
+  w ? w.items.push(r) : weeks.push({ date: r.date, items: [r] });
+}
+const [latest, ...past] = weeks;
+---
+<Base title="Best Reels This Week" description="The best faith on TikTok this week, chosen by the DUST + BREATH editors and credited to the people who made it." current="reels">
+  <div class="wrap">
+    <div class="phead">
+      <div><span class="k c">Every Friday</span><h1 class="d">Best Reels <em>This Week</em></h1></div>
+      <p class="voice" style="font-size:24px;line-height:1.3">The best faith on TikTok, chosen by our editors. Every video stays on its creator's account, with their name on it.</p>
+    </div>
+    {latest ? (
+      <section aria-labelledby="wk-latest">
+        <h2 class="k c" id="wk-latest">Week of {fmt(latest.date)}</h2>
+        <ol class="reels">
+          {latest.items.map((r, i) => {
+            const t = tiktok(r.tiktok);
+            const by = safeUrl(r.creatorUrl) || `https://www.tiktok.com/@${t.handle}`;
+            return (
+              <li class="reel">
+                <div class="rframe">
+                  <button type="button" class="rplay" data-tt={t.id} aria-label={`Play on TikTok: ${r.title}`}>
+                    <span class="rn d">{String(i + 1).padStart(2, '0')}</span>
+                    <span class="k">Tap to play</span>
+                  </button>
+                </div>
+                <div class="rtext">
+                  <h3 class="d">{r.title}</h3>
+                  <p>{r.summary}</p>
+                  <p class="meta"><a href={by} rel="noopener" target="_blank">{r.creator || '@' + t.handle}</a> · <a href={t.url} rel="noopener" target="_blank">Watch on TikTok</a></p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ) : (
+      <div class="none">The first Best Reels This Week lands on Friday.</div>
+    )}
+    {past.length > 0 && (
+      <section class="rpast" aria-label="Earlier weeks">
+        <h2 class="k c">Earlier weeks</h2>
+        {past.map((w) => (
+          <details><summary class="d">Week of {fmt(w.date)}</summary>
+            <ul>{w.items.map((r) => { const t = tiktok(r.tiktok); return <li><a href={t.url} rel="noopener" target="_blank">{r.title}</a> <span class="meta">{r.creator || '@' + t.handle}</span></li>; })}</ul>
+          </details>
+        ))}
+      </section>
+    )}
+    <p class="rnote">Made something you'd like us to consider, or want yours taken down? <a href="/submit">Tell us</a>; removals happen within 24 hours. See our <a href="/standards#clips">standards</a>.</p>
+  </div>
+  <Newsletter />
+  <script is:inline>
+    document.querySelectorAll('.rplay').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-tt'); if (!/^\d{8,25}$/.test(id)) return;
+        var f = document.createElement('iframe');
+        f.src = 'https://www.tiktok.com/player/v1/' + id + '?autoplay=1&rel=0&description=1';
+        f.title = b.getAttribute('aria-label');
+        f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        b.replaceWith(f);
+      });
+    });
+  </script>
+</Base>
