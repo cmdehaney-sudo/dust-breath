@@ -26,11 +26,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_URL: https://cmdehaney-sudo.github.io
-          BASE_PATH: /dust-breath
-      - run: node scripts/rebase.mjs && touch dist/.nojekyll
-        env:
-          BASE_PATH: /dust-breath
+          SITE_URL: https://dustandbreath.co.uk
+      - run: touch dist/.nojekyll
       - name: Publish to gh-pages
         run: |
           cd dist
