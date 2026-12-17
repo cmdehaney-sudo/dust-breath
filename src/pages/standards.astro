@@ -1,6 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import { EDITOR } from '../data/site.js';
 ---
-<Base title="Editorial standards">
-  <div class="page"><h1 class="d">Editorial standards</h1><h3 class="k c">Verified before published</h3><p>Every story is checked against its original source before it appears here. If we can't verify it, we don't publish it.</p><h3 class="k c">Credit the source</h3><p>Every story names and links its original source.</p><h3 class="k c">Respect rights</h3><p>We link to third-party footage and images rather than republishing them until rights are cleared. We don't use club crests, player photos, match footage or commercial music without permission.</p><h3 class="k c">No invented quotes</h3><p>We never put words in a real person's mouth.</p></div>
+<Base title="Editorial standards" description="How DUST + BREATH checks, credits and corrects its journalism.">
+  <div class="page">
+    <span class="k c">Standards</span>
+    <h1 class="d">Editorial standards</h1>
+    <h3 class="k c">Verified before published</h3>
+    <p>Every story is checked against its original source and approved by the editor before it appears here. If we can't verify it, we don't publish it.</p>
+    <h3 class="k c">Credit the source</h3>
+    <p>Every story names and links its original source, and says when that source published.</p>
+    <h3 class="k c">Respect rights</h3>
+    <p>Photographs are licensed (Unsplash, credited and linked) or our own. Video is embedded only from the official owner's channel. We don't copy images from other publications or social media, and we don't use club crests, match footage or commercial music without permission.</p>
+    <h3 class="k c">No invented quotes</h3>
+    <p>We never put words in a real person's mouth. Quotes are reproduced only as the source reported them, and attributed.</p>
+    <h3 class="k c">Fairness</h3>
+    <p>Where a case is before the courts we report the public record only. We do not identify children or vulnerable people without consent.</p>
+    <h3 class="k c">How we work</h3>
+    <p>We use research software, including AI tools, to find and summarise stories. Every story is reviewed against its source, and nothing is published until the editor approves it.</p>
+    <h3 class="k c" id="corrections">Corrections</h3>
+    <p>When we get something wrong we correct it promptly and say so at the foot of the story. To report an error, contact the editor, {EDITOR}, via the <a href="/masthead" style="border-bottom:1px solid var(--clay)">masthead</a>.</p>
+  </div>
 </Base>
