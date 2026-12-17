@@ -67,6 +67,7 @@ const isCur = (x) => (current === x ? 'page' : undefined);
       <nav class="main" aria-label="Sections">
         {SECTIONS.map((x) => <a href={`/${slug(x)}`} class={current === slug(x) ? 'cur' : ''} aria-current={isCur(slug(x))}>{x}</a>)}
         <a href="/shorts" class={current === 'shorts' ? 'cur' : ''} aria-current={isCur('shorts')}>Shorts</a>
+        <a href="/reels" class={current === 'reels' ? 'cur' : ''} aria-current={isCur('reels')}>Reels</a>
       </nav>
       <a class="cta" href="/letter">Subscribe</a>
     </div>
@@ -74,7 +75,7 @@ const isCur = (x) => (current === x ? 'page' : undefined);
   <div class="menu" id="menu" hidden>
     <div class="wrap">
       <div class="mcols">
-        <div><h2 class="k">Sections</h2>{SECTIONS.map((x) => <a class="d" href={`/${slug(x)}`}>{x}</a>)}<a class="d" href="/shorts">Shorts</a></div>
+        <div><h2 class="k">Sections</h2>{SECTIONS.map((x) => <a class="d" href={`/${slug(x)}`}>{x}</a>)}<a class="d" href="/shorts">Shorts</a><a class="d" href="/reels">Reels</a></div>
         <div><h2 class="k">Series</h2>{SERIES.map((x) => <a href={`/series/${slug(x.n)}`}>{x.n}</a>)}</div>
         <div><h2 class="k">DUST + BREATH</h2><a href="/about">About</a><a href="/masthead">Masthead</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/submit">Send us your story</a><a href="/privacy">Privacy</a></div>
       </div>
@@ -88,7 +89,7 @@ const isCur = (x) => (current === x ? 'page' : undefined);
       <p class="fm">Dust <i>+</i> Breath</p>
       <div class="fcols">
         <div><p class="voice">{TAGLINE}</p><p>{ABOUT}</p></div>
-        <div><h4 class="k">Sections</h4>{SECTIONS.map((x) => <a href={`/${slug(x)}`}>{x}</a>)}<a href="/shorts">Shorts</a></div>
+        <div><h4 class="k">Sections</h4>{SECTIONS.map((x) => <a href={`/${slug(x)}`}>{x}</a>)}<a href="/shorts">Shorts</a><a href="/reels">Reels</a></div>
         <div><h4 class="k">Series</h4>{SERIES.map((x) => <a href={`/series/${slug(x.n)}`}>{x.n}</a>)}</div>
         <div><h4 class="k">Company</h4><a href="/about">About</a><a href="/masthead">Masthead</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/submit">Send us your story</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a></div>
       </div>

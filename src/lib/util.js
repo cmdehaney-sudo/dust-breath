@@ -17,8 +17,14 @@ export const safeVid = (u) => (/^(https:\/\/|\/video\/)/i.test(u || '') && /\.(m
 export const ytId = (u) => { const v = String(u || '').trim(); if (/^[\w-]{11}$/.test(v)) return v; const m = /^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i.exec(v); return m ? m[1] : ''; };
 export const bibleUrl = (r) => 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(String(r).replace(/–/g, '-')) + '&version=NIVUK';
 
+// A creator's own TikTok post, embedded with TikTok's player. Accepts https://www.tiktok.com/@handle/video/<id>.
+export const tiktok = (u) => { const m = /^https:\/\/(?:www\.)?tiktok\.com\/@([\w.-]+)\/video\/(\d{8,25})(?:[/?#]|$)/i.exec(String(u || '').trim()); return m ? { handle: m[1], id: m[2], url: `https://www.tiktok.com/@${m[1]}/video/${m[2]}` } : null; };
+
 // Only stories the newsroom marked verified ever reach this file (the sync filters them).
-export const STORIES = (Array.isArray(raw) ? raw : []).filter((s) => s && s.id && s.title);
+const ALL = (Array.isArray(raw) ? raw : []).filter((s) => s && s.id && s.title);
+// Best Reels This Week items live on /reels only; everything else is a story.
+export const REELS = ALL.filter((s) => tiktok(s.tiktok));
+export const STORIES = ALL.filter((s) => !tiktok(s.tiktok));
 
 export const BRAND = { id: 'brand', title: 'Made of dust. Given breath.', summary: 'Stories worth your attention. Sport, culture, music, life and faith, from London.', pillar: 'Faith', series: 'DUST + BREATH', scripture: 'Genesis 2:7', brand: true };
 export const TRAILERS = SERIES.map((x) => ({ id: 'trailer-' + slug(x.n), title: x.n, summary: x.d, pillar: x.p, series: 'Series trailer', trailer: true, link: '/series/' + slug(x.n) }));

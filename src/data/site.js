@@ -6,6 +6,8 @@ export const SERIES = [
   { n: 'Good Question', p: 'Faith', d: 'The questions your group chat argues about, taken seriously.' },
   { n: 'The Big Read', p: 'Life', d: 'Long, reported, worth the time.' },
   { n: 'D+B Originals', p: 'Stories', d: 'People, places and grace, told first here.' },
+  { n: 'Red Letters', p: 'Life', d: 'Real life, read through what Jesus actually said.' },
+  { n: 'Salt', p: 'Culture', d: 'Christians in public life, and what they do differently.' },
 ];
 export const TAGLINE = 'Made of dust. Given breath.';
 
