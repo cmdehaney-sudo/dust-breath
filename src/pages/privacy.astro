@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 // Set these in Vercel → Settings → Environment Variables.
 const contact = import.meta.env.PUBLIC_CONTACT_EMAIL || '';
 const provider = import.meta.env.PUBLIC_NEWSLETTER_PROVIDER || 'our email newsletter provider';
-const updated = '16 December 2026';
+const updated = '17 December 2026';
+const analytics = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
 ---
 <Base title="Privacy" description="How DUST + BREATH handles your personal information.">
   <div class="page">
@@ -15,11 +16,33 @@ const updated = '16 December 2026';
 
     <h3 class="k c">If you just read the site</h3>
     <p>We don't ask you to log in and we don't set advertising or tracking cookies. Like every website, our host (Vercel) receives technical details such as your IP address and browser type so it can deliver pages and keep the site secure. Our typefaces are loaded from Google Fonts, which also receives your IP address when a page loads.</p>
+    {analytics ? (
+      <p>To understand which stories people read, we use Plausible Analytics. It doesn't use cookies, doesn't collect personal data and doesn't track you across other websites. It counts visits, pages, referring sites, country and device type in aggregate only, and the data is stored in the EU.</p>
+    ) : (
+      <p>We don't currently use any analytics on this site. If we add it, we'll only use a cookie-free tool that counts visits in aggregate, and we'll update this page first.</p>
+    )}
     <p>Some stories include a video from the owner's official YouTube channel. The video only loads, using YouTube's privacy-enhanced mode, when you press play. From that point YouTube's own privacy policy applies.</p>
 
     <h3 class="k c">If you sign up for the Letter</h3>
     <p>We collect your email address so we can send you the Letter each Friday. We do this on the basis of your consent, which you give when you subscribe. Your address is held by {provider}, which sends the emails for us and acts on our instructions. It may record whether an email was opened or a link was clicked so we can see what readers find useful.</p>
     <p>We never sell your details or share them with advertisers. You can unsubscribe at any time using the link at the bottom of every Letter, and we will stop emailing you straight away.</p>
+
+    <h3 class="k c" id="submissions">If you send us your story</h3>
+    <p>Our submissions page opens an email from your own account. We receive your name or handle, your email address, your story and any link you include. We use them only to read your story, reply to you and, if you agree, credit you when we share it. Our lawful basis is your consent, and you can withdraw it at any time: we'll delete your email and take down anything we shared.</p>
+
+    <h3 class="k c">On our social pages</h3>
+    <p>We see the same aggregate numbers every account owner sees (views, likes, shares, follows). We don't collect, copy or store information about the people who follow or comment, and we never try to work out anyone's beliefs from what they post.</p>
+
+    <h3 class="k c">What we hold, at a glance</h3>
+    <table>
+      <thead><tr><th>What</th><th>Why</th><th>Held by</th><th>How long</th></tr></thead>
+      <tbody>
+        <tr><td>Email address</td><td>Sending the Letter</td><td>{provider}</td><td>While you're subscribed</td></tr>
+        <tr><td>Story submissions</td><td>Reading, replying, crediting</td><td>Our email account</td><td>Up to 12 months, or until you ask us to delete it</td></tr>
+        <tr><td>Clip licences</td><td>A record that the owner agreed</td><td>Our editorial system</td><td>For as long as we use the clip, plus 6 years</td></tr>
+        <tr><td>Visit counts</td><td>Knowing which stories are read</td><td>{analytics ? 'Plausible (no personal data)' : 'Not collected yet'}</td><td>{analytics ? 'Aggregate only' : 'n/a'}</td></tr>
+      </tbody>
+    </table>
 
     <h3 class="k c">How long we keep it</h3>
     <p>We keep your email address while you are subscribed. If you unsubscribe, we keep only a record that you opted out, so we don't email you again by mistake.</p>

@@ -13,9 +13,16 @@ Story fields used: `id, date, title, summary, source, sourceUrl, sourceDate, pil
 - `PUBLIC_NEWSLETTER_FIELD` only if the provider's email field isn't called `email` (Kit: `email_address`)
 - `PUBLIC_NEWSLETTER_PROVIDER` the provider's name for the privacy notice, e.g. `Buttondown`
 - `PUBLIC_CONTACT_EMAIL` the address shown on the privacy page for data requests
+- `PUBLIC_PLAUSIBLE_DOMAIN` the site's domain as registered in Plausible (cookie-free analytics). Nothing loads until it is set; the privacy page updates itself
+- `PUBLIC_PLAUSIBLE_SRC` only if Plausible gives you a site-specific script URL
+- `PUBLIC_SUBMIT_EMAIL` the inbox for "Send us your story" (falls back to `PUBLIC_CONTACT_EMAIL`; until either is set the page says submissions open at launch)
+
+On GitHub Pages these are repository variables (Settings → Secrets and variables → Actions → Variables); the deploy workflow passes them to the build.
+
+The page network (D+B Sport, D+B Look Again, D+B Breath) is listed in `src/data/site.js` as `PAGES`. Add each account's link there once it exists and it appears in the footer.
 
 ## Pages
-`/` home · `/sport` `/culture` `/music` `/life` `/faith` `/stories` · `/series/<name>` · `/story/<id>` · `/shorts` · `/about` `/standards` `/letter` `/privacy` · `/rss.xml` · `/sitemap-index.xml` · `/preview` (layout with sample content, not indexed)
+`/` home · `/sport` `/culture` `/music` `/life` `/faith` `/stories` · `/series/<name>` · `/story/<id>` · `/shorts` · `/about` `/masthead` `/standards` `/letter` `/submit` `/privacy` · `/rss.xml` · `/sitemap-index.xml` · `/preview` (layout with sample content, not indexed)
 
 ## Local
 ```

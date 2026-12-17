@@ -4,34 +4,84 @@ import Art from '../../components/Art.astro';
 import Card from '../../components/Card.astro';
 import VCard from '../../components/VCard.astro';
 import Newsletter from '../../components/Newsletter.astro';
-import { STORIES, slug, fmt, mins, label, ser, safeUrl, safeImg, bibleUrl, ytId } from '../../lib/util.js';
+import { STORIES, slug, fmt, mins, label, ser, safeUrl, safeImg, imgSrc, bibleUrl, ytId, iso, dekOf, restOf } from '../../lib/util.js';
+import { ABOUT, TAGLINE } from '../../data/site.js';
 export function getStaticPaths() {
-  return STORIES.map((s) => ({ params: { id: s.id }, props: { s } }));
+  return STORIES.map((s, i) => ({ params: { id: s.id }, props: { s, next: STORIES[i + 1] || STORIES[0] } }));
 }
-const { s } = Astro.props;
+const { s, next } = Astro.props;
 const paras = String(s.body || '').split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
-const more = STORIES.filter((x) => x.id !== s.id && (ser(s) ? x.series === s.series : x.pillar === s.pillar)).slice(0, 3);
+const dek = dekOf(s);
+const lede = paras.length ? paras : [restOf(s)].filter(Boolean);
+const related = STORIES.filter((x) => x.id !== s.id && x.id !== next?.id && (ser(s) ? x.series === s.series : x.pillar === s.pillar));
+const more = (related.length ? related : STORIES.filter((x) => x.id !== s.id && x.id !== next?.id)).slice(0, 3);
 const q = [s, ...more].map((x) => x.id).join(',');
 const src = safeUrl(s.sourceUrl);
 const yt = ytId(s.youtube);
+const img = safeImg(s.image);
 const creditUrl = safeUrl(s.imageCreditUrl);
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArticle', headline: s.title, description: s.summary, datePublished: s.date, articleSection: s.pillar, image: safeImg(s.image) ? [new URL(s.image, Astro.site).href] : undefined, author: { '@type': 'Organization', name: s.byline || 'DUST + BREATH' }, publisher: { '@type': 'Organization', name: 'DUST + BREATH' } }).replace(/</g, '\\u003c');
+const base = new URL((import.meta.env.BASE_URL || '/').replace(/\/?$/, '/'), Astro.site);
+const abs = (p) => new URL(p.replace(/^\//, ''), base).href;
+const url = abs(`/story/${s.id}`);
+const sec = s.pillar || 'Stories';
+const crop = (w, h) => { if (!/^https:\/\/images\.unsplash\.com\//.test(img)) return img ? new URL(img, Astro.site).href : ''; const u = new URL(img); u.searchParams.set('w', String(w)); u.searchParams.set('h', String(h)); u.searchParams.set('fit', 'crop'); u.searchParams.set('auto', 'format'); u.searchParams.set('q', '80'); return u.href; };
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'NewsArticle', '@id': url + '#article', mainEntityOfPage: url, url,
+      headline: s.title.slice(0, 110), description: s.standfirst || s.summary,
+      datePublished: iso(s.date), dateModified: iso(s.date), inLanguage: 'en-GB',
+      articleSection: sec, keywords: [sec, ser(s), s.scripture].filter(Boolean).join(', '),
+      image: img ? [crop(1600, 1600), crop(1600, 1200), crop(1600, 900)] : [abs('/og.png')],
+      author: { '@type': s.byline ? 'Person' : 'Organization', name: s.byline || 'DUST + BREATH', url: s.byline ? undefined : abs('/about') },
+      publisher: { '@type': 'NewsMediaOrganization', '@id': abs('/#org'), name: 'DUST + BREATH', logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 600, height: 60 } },
+      isAccessibleForFree: true,
+      citation: src || undefined,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
+        { '@type': 'ListItem', position: 2, name: sec, item: abs(`/${slug(sec)}`) },
+        { '@type': 'ListItem', position: 3, name: s.title, item: url },
+      ],
+    },
+  ],
+}).replace(/</g, '\\u003c');
+const enc = encodeURIComponent;
 ---
-<Base title={s.title} description={s.standfirst || s.summary} image={safeImg(s.image)} type="article" current={slug(s.pillar || '')} shorts={[s, ...more]}>
+<Base title={s.title} description={s.standfirst || s.summary} image={img ? crop(1600, 900) : ''} imageAlt={s.imageAlt || ''} type="article" published={iso(s.date)} section={sec} current={slug(sec)} shorts={[s, ...more]}>
   <script type="application/ld+json" set:html={ld}></script>
+  <div class="readbar" aria-hidden="true"></div>
   <article>
     <header class="ahead">
-      <a class="k c back" href={`/${slug(s.pillar || '')}`}>{label(s)}</a>
+      <nav class="crumbs meta" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href={`/${slug(sec)}`}>{sec}</a>{ser(s) && <><span aria-hidden="true">/</span><a href={`/series/${slug(ser(s))}`}>{ser(s)}</a></>}</nav>
       <h1 class="d">{s.title}</h1>
-      <p class="sf">{s.standfirst || s.summary}</p>
+      <p class="sf">{dek}</p>
       <div class="byl meta"><span>By {s.byline || 'DUST + BREATH'}</span><time datetime={s.date}>{fmt(s.date)}</time><span>{mins(s)} min read</span></div>
     </header>
-    <div class="ahero">
-      <Art s={s} eager><button type="button" class="pbtn" data-play={s.id} data-q={q}>Watch the short</button></Art>
-    </div>
+    <figure class="ahero">
+      <Art s={s} eager sizes="100vw"><button type="button" class="pbtn" data-play={s.id} data-q={q}>Watch the short</button></Art>
+      {(s.imageCredit || s.imageAlt) && (
+        <figcaption class="cap">
+          {s.imageAlt && <span>{s.imageAlt}</span>}
+          {s.imageCredit && <span class="cr">{creditUrl ? <a href={creditUrl} rel="noopener">{s.imageCredit}</a> : s.imageCredit}</span>}
+        </figcaption>
+      )}
+    </figure>
     <div class="abody">
+      <aside class="share" aria-label="Share this story">
+        <span class="k">Share</span>
+        <a href={`https://wa.me/?text=${enc(s.title + ' ' + url)}`} rel="noopener" target="_blank">WhatsApp</a>
+        <a href={`https://x.com/intent/post?text=${enc(s.title)}&url=${enc(url)}`} rel="noopener" target="_blank">X</a>
+        <a href={`mailto:?subject=${enc(s.title)}&body=${enc(url)}`}>Email</a>
+        <button type="button" data-copy={url}>Copy link</button>
+        <button type="button" data-share={url} data-title={s.title}>More</button>
+      </aside>
       <div class="txt">
-        {paras.length ? paras.map((p) => <p>{p}</p>) : <p class="note">The full DUST + BREATH piece on this is in the edit. Until then, read the original report below.</p>}
+        {lede.map((p) => <p>{p}</p>)}
+        {!paras.length && src && <p class="note">The full DUST + BREATH piece is in the edit. Until then, <a href={src} rel="noopener">read the original report from {s.source}</a>.</p>}
         {yt && (
           <figure class="yt">
             <button type="button" class="ytf" data-yt={yt} aria-label={`Play video: ${s.title}`}>
@@ -41,14 +91,26 @@ const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'NewsArti
             <figcaption class="k">Video: {s.source}, on YouTube</figcaption>
           </figure>
         )}
-        {s.scripture && <div class="pq">{s.scripture}<cite class="k"><a href={bibleUrl(s.scripture)} rel="noopener">Read the passage</a></cite></div>}
-        <div class="src"><span class="k">Source</span><br />{s.source}{s.sourceDate ? ', ' + fmt(s.sourceDate) : ''}. {src && <a href={src} rel="noopener">Read the original</a>}{s.imageCredit && <><br />Photograph: {creditUrl ? <a href={creditUrl} rel="noopener">{s.imageCredit}</a> : s.imageCredit}</>}</div>
+        {s.scripture && <blockquote class="pq">{s.scripture}<cite class="k"><a href={bibleUrl(s.scripture)} rel="noopener">Read the passage</a></cite></blockquote>}
+        <div class="src"><span class="k">Source</span><br />{s.source}{s.sourceDate ? ', ' + fmt(s.sourceDate) : ''}. {src && <a href={src} rel="noopener">Read the original</a>}</div>
+        <ul class="tags" aria-label="Topics">
+          <li><a href={`/${slug(sec)}`}>{sec}</a></li>
+          {ser(s) && <li><a href={`/series/${slug(ser(s))}`}>{ser(s)}</a></li>}
+        </ul>
       </div>
       <aside class="side"><h3 class="k">Watch the short</h3><VCard s={s} q={q} /></aside>
     </div>
   </article>
+  {next && next.id !== s.id && (
+    <section class="wrap upnext">
+      <a class="un" href={`/story/${next.id}`}>
+        <Art s={next} sizes="(max-width: 900px) 100vw, 50vw" />
+        <div><span class="k c">Up next · {label(next)}</span><h2 class="d"><span class="ul">{next.title}</span></h2><p>{dekOf(next)}</p></div>
+      </a>
+    </section>
+  )}
   {more.length > 0 && (
-    <section class="wrap"><div class="sh"><h2 class="d">More from <em>{ser(s) || s.pillar}</em></h2></div><div class="grid">{more.map((x) => <Card s={x} q={q} />)}</div></section>
+    <section class="wrap"><div class="sh"><h2 class="d">More from <em>{related.length ? ser(s) || sec : 'DUST + BREATH'}</em></h2></div><div class="grid">{more.map((x) => <Card s={x} q={q} />)}</div></section>
   )}
   <Newsletter />
   <script is:inline>

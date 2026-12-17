@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
-import { SECTIONS, SERIES, TAGLINE, ABOUT } from '../data/site.js';
+import { SECTIONS, SERIES, TAGLINE, ABOUT, EDITOR, PAGES } from '../data/site.js';
 import { slug, shortData, STORIES } from '../lib/util.js';
-const { home = false, title = '', description = ABOUT, image = '', current = '', shorts = [], noindex = false, banner = '', ticker = STORIES, type = 'website' } = Astro.props;
+const { home = false, title = '', description = ABOUT, image = '', imageAlt = '', current = '', shorts = [], noindex = false, banner = '', ticker = STORIES, type = 'website', published = '', section = '' } = Astro.props;
 const fullTitle = title ? `${title} | DUST + BREATH` : `DUST + BREATH | ${TAGLINE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image || '/og.png', Astro.site);
@@ -10,6 +10,14 @@ const tick = ticker.length ? ticker.slice(0, 8).map((s) => s.title) : [TAGLINE, 
 const data = {};
 for (const s of shorts) data[s.id] = shortData(s);
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const abs = (p) => new URL(p.replace(/^\//, ''), new URL((import.meta.env.BASE_URL || '/').replace(/\/?$/, '/'), Astro.site)).href;
+const org = { '@type': 'NewsMediaOrganization', '@id': abs('/#org'), name: 'DUST + BREATH', alternateName: 'DUSTANDBREATH', url: abs('/'), slogan: TAGLINE, description: ABOUT, logo: { '@type': 'ImageObject', url: abs('/logo.png'), width: 600, height: 60 }, foundingLocation: { '@type': 'Place', name: 'London, United Kingdom' }, publishingPrinciples: abs('/standards'), correctionsPolicy: abs('/standards#corrections'), masthead: abs('/masthead'), ethicsPolicy: abs('/standards') };
+const siteLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [org, { '@type': 'WebSite', '@id': abs('/#site'), url: abs('/'), name: 'DUST + BREATH', inLanguage: 'en-GB', publisher: { '@id': abs('/#org') } }] }).replace(/</g, '\\u003c');
+// Cookie-free analytics (Plausible). Nothing loads until PUBLIC_PLAUSIBLE_DOMAIN is set.
+const plausible = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN || '';
+const plausibleSrc = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.outbound-links.js';
+const follow = PAGES.filter((p) => p.links.length);
+const isCur = (x) => (current === x ? 'page' : undefined);
 ---
 <!DOCTYPE html>
 <html lang="en-GB">
@@ -19,21 +27,32 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex" />}
+  <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
   <meta property="og:site_name" content="DUST + BREATH" />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={title || 'DUST + BREATH'} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={ogImage} />
+  {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+  <meta property="og:locale" content="en_GB" />
+  {published && <meta property="article:published_time" content={published} />}
+  {section && <meta property="article:section" content={section} />}
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title || 'DUST + BREATH'} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  <meta name="author" content="DUST + BREATH" />
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="DUST + BREATH" href="/rss.xml" />
   <link rel="sitemap" href="/sitemap-index.xml" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  {home && <script type="application/ld+json" set:html={siteLd}></script>}
+  {plausible && <script defer data-domain={plausible} src={plausibleSrc}></script>}
 </head>
 <body class={home ? 'home' : ''}>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,13 +63,24 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   <header class="nav" id="hdr">
     <div class="wrap">
       <a class="mark" href="/" aria-label="DUST + BREATH home">Dust <i>+</i> Breath</a>
+      <button type="button" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
       <nav class="main" aria-label="Sections">
-        {SECTIONS.map((x) => <a href={`/${slug(x)}`} class={current === slug(x) ? 'cur' : ''}>{x}</a>)}
-        <a href="/shorts" class={current === 'shorts' ? 'cur' : ''}>Shorts</a>
+        {SECTIONS.map((x) => <a href={`/${slug(x)}`} class={current === slug(x) ? 'cur' : ''} aria-current={isCur(slug(x))}>{x}</a>)}
+        <a href="/shorts" class={current === 'shorts' ? 'cur' : ''} aria-current={isCur('shorts')}>Shorts</a>
       </nav>
       <a class="cta" href="/letter">Subscribe</a>
     </div>
   </header>
+  <div class="menu" id="menu" hidden>
+    <div class="wrap">
+      <div class="mcols">
+        <div><h2 class="k">Sections</h2>{SECTIONS.map((x) => <a class="d" href={`/${slug(x)}`}>{x}</a>)}<a class="d" href="/shorts">Shorts</a></div>
+        <div><h2 class="k">Series</h2>{SERIES.map((x) => <a href={`/series/${slug(x.n)}`}>{x.n}</a>)}</div>
+        <div><h2 class="k">DUST + BREATH</h2><a href="/about">About</a><a href="/masthead">Masthead</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/submit">Send us your story</a><a href="/privacy">Privacy</a></div>
+      </div>
+      <p class="voice mline">{TAGLINE}</p>
+    </div>
+  </div>
   {banner && <div class="sample">{banner}</div>}
   <main id="main"><slot /></main>
   <footer>
@@ -60,9 +90,12 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
         <div><p class="voice">{TAGLINE}</p><p>{ABOUT}</p></div>
         <div><h4 class="k">Sections</h4>{SECTIONS.map((x) => <a href={`/${slug(x)}`}>{x}</a>)}<a href="/shorts">Shorts</a></div>
         <div><h4 class="k">Series</h4>{SERIES.map((x) => <a href={`/series/${slug(x.n)}`}>{x.n}</a>)}</div>
-        <div><h4 class="k">Company</h4><a href="/about">About</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a></div>
+        <div><h4 class="k">Company</h4><a href="/about">About</a><a href="/masthead">Masthead</a><a href="/standards">Editorial standards</a><a href="/letter">The Letter</a><a href="/submit">Send us your story</a><a href="/privacy">Privacy</a><a href="/rss.xml">RSS</a></div>
       </div>
-      <div class="fbase meta"><span>© {new Date().getFullYear()} DUST + BREATH. Digital identity: DUSTANDBREATH.</span><span>Genesis 2:7</span></div>
+      {follow.length > 0 && (
+        <div class="ffollow"><h4 class="k">Follow</h4>{follow.map((p) => <p><span>{p.n}</span> {p.links.map((l) => <a href={l.url} rel="me noopener" target="_blank">{l.label}</a>)}</p>)}</div>
+      )}
+      <div class="fbase meta"><span>© {new Date().getFullYear()} DUST + BREATH. Editor: {EDITOR}. Independent, London.</span><span>Genesis 2:7</span></div>
     </div>
   </footer>
   <script type="application/json" id="shorts-data" set:html={json}></script>

@@ -28,7 +28,7 @@ function makeShort(canvas,s,opt={}){
   const bg=TINT[s.pillar]||'#0e0e0d',fg='#f4f1ea',ac='#A76F50',h=hash(s.id);
   const D=s.trailer?9:15;
   const parts=Array.from({length:70},(_,i)=>({x:((h>>(i%13))*(i+3)*7919%1000)/1000,y:((i*2654435761)>>>0)%1000/1000,r:.4+((i*97)%10)/12,v:.008+((i*31)%10)/600,o:.08+((i*17)%10)/30}));
-  let img=null;const iu=safeImg(s.image);if(iu){img=new Image();img.src=iu}
+  let img=opt.img||null;const iu=safeImg(s.image);if(!img&&iu){img=new Image();img.src=iu}
   let W=0,H=0,dpr=1,raf=0,t0=0,acc=0,playing=false;
   function size(){dpr=Math.min(2,devicePixelRatio||1);const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(typeof draw==='function'&&!playing)draw(acc||(RM?4:0))}
   size();
@@ -146,7 +146,9 @@ let FILMS=[];
 const filmIO=new IntersectionObserver(es=>es.forEach(e=>{const f=FILMS.find(x=>x.el===e.target);if(!f)return;f.vis=e.isIntersecting;if(f.vis&&!PL.classList.contains('open'))f.api.play();else f.api.pause()}),{threshold:.2});
 document.querySelectorAll('[data-film]').forEach(el=>{
   const s=get(el.dataset.film);if(!s)return;const prog=el.querySelector('.prog');
-  const api=makeShort(el.querySelector('canvas'),s,{loop:true,ambient:true,onTime:p=>{prog.style.width=(p*100)+'%'}});
+  const im=el.querySelector('img.leadimg');
+  const api=makeShort(el.querySelector('canvas'),s,{loop:true,ambient:true,img:im,onTime:p=>{prog.style.width=(p*100)+'%'}});
+  const on=()=>requestAnimationFrame(()=>el.classList.add('on'));if(!im||im.complete)on();else{im.addEventListener('load',on);im.addEventListener('error',on)}
   FILMS.push({el,api,vis:false});filmIO.observe(el);
 });
 function pauseFilms(){FILMS.forEach(f=>f.api.pause())}
@@ -186,3 +188,14 @@ document.addEventListener('submit',e=>{
   m.textContent='Thanks. Check your inbox to confirm.';
 });
 })();
+/* ---------- menu drawer ---------- */
+(()=>{const b=document.querySelector('.burger'),m=document.getElementById('menu');if(!b||!m)return;
+const set=o=>{if(o){const h=document.getElementById('hdr');m.style.top=Math.max(0,h?h.getBoundingClientRect().bottom:0)+'px'}m.hidden=!o;b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('menu-open',o);if(o){const f=m.querySelector('a');f&&f.focus()}};
+b.addEventListener('click',()=>set(m.hidden));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});})();
+/* ---------- article: reading progress + share ---------- */
+(()=>{const bar=document.querySelector('.readbar'),art=document.querySelector('article .abody');
+if(bar&&art){let tk=0;const up=()=>{tk=0;const r=art.getBoundingClientRect(),h=r.height-innerHeight*.6;bar.style.transform=`scaleX(${Math.min(1,Math.max(0,-r.top/Math.max(1,h)))})`};addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(up)},{passive:true});up()}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Link copied'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy link',2200)}));
+document.querySelectorAll('[data-share]').forEach(b=>{if(!navigator.share){b.hidden=true;return}b.addEventListener('click',()=>navigator.share({title:b.dataset.title,url:b.dataset.share}).catch(()=>{}))});})();

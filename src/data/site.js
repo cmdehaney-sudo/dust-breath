@@ -8,6 +8,14 @@ export const SERIES = [
   { n: 'D+B Originals', p: 'Stories', d: 'People, places and grace, told first here.' },
 ];
 export const TAGLINE = 'Made of dust. Given breath.';
+
+// The page network. Add each account's link once it exists; a page shows in the footer only when it has at least one link.
+export const PAGES = [
+  { n: 'D+B Sport', d: 'Faith moments in sport.', links: [] },
+  { n: 'D+B Look Again', d: 'Culture, second look.', links: [] },
+  { n: 'D+B Breath', d: 'Thirty seconds of calm.', links: [] },
+];
+// e.g. links: [{ label: 'Instagram', url: 'https://www.instagram.com/<handle>/' }, { label: 'TikTok', url: 'https://www.tiktok.com/@<handle>' }]
 export const ABOUT = 'An independent Christian publication for culture, faith and the human experience. London-born, read everywhere.';
 // Layout preview only (/preview). Never real stories.
 export const SAMPLE = [
@@ -20,3 +28,9 @@ export const SAMPLE = [
   { id: 's7', date: '2026-12-09', title: 'Another sample sport headline', summary: 'Standfirst for a sport piece.', pillar: 'Sport', series: 'Faith Fuel', source: 'Source name' },
   { id: 's8', date: '2026-12-09', title: 'Another sample culture headline', summary: 'Standfirst for a culture piece.', pillar: 'Culture', series: 'The Big Read', source: 'Source name' },
 ];
+
+// Masthead. Shown on the About and Masthead pages and in structured data.
+export const MASTHEAD = [
+  { role: 'Editor', name: 'L Kabia' },
+];
+export const EDITOR = MASTHEAD[0].name;
