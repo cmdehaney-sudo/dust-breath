@@ -9,7 +9,7 @@ export const SERIES = [
 ];
 export const TAGLINE = 'Made of dust. Given breath.';
 
-// The page network. Add each account's link once Chris has created it; a page shows in the footer only when it has at least one link.
+// The page network. Add each account's link once it exists; a page shows in the footer only when it has at least one link.
 export const PAGES = [
   { n: 'D+B Sport', d: 'Faith moments in sport.', links: [] },
   { n: 'D+B Look Again', d: 'Culture, second look.', links: [] },
@@ -32,6 +32,5 @@ export const SAMPLE = [
 // Masthead. Shown on the About and Masthead pages and in structured data.
 export const MASTHEAD = [
   { role: 'Editor', name: 'L Kabia' },
-  { role: 'Founder and Publisher', name: 'Chris' },
 ];
 export const EDITOR = MASTHEAD[0].name;
