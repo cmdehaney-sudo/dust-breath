@@ -26,8 +26,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_URL: https://cmdehaney-sudo.github.io
-          BASE_PATH: /dust-breath
+          SITE_URL: https://dustandbreath.co.uk
           # Optional settings. Add them under Settings → Secrets and variables → Actions → Variables.
           PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PUBLIC_PLAUSIBLE_DOMAIN }}
           PUBLIC_PLAUSIBLE_SRC: ${{ vars.PUBLIC_PLAUSIBLE_SRC }}
@@ -36,9 +35,7 @@ jobs:
           PUBLIC_NEWSLETTER_PROVIDER: ${{ vars.PUBLIC_NEWSLETTER_PROVIDER }}
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL }}
           PUBLIC_SUBMIT_EMAIL: ${{ vars.PUBLIC_SUBMIT_EMAIL }}
-      - run: node scripts/rebase.mjs && touch dist/.nojekyll
-        env:
-          BASE_PATH: /dust-breath
+      - run: touch dist/.nojekyll
       - name: Publish to gh-pages
         run: |
           cd dist
