@@ -401,3 +401,14 @@ body.menu-open{overflow:hidden}
 .rpast li{padding:6px 0}
 .rnote{margin:clamp(40px,6vw,70px) 0;color:var(--grey);font-size:15px}
 .rnote a{border-bottom:1px solid var(--clay);color:var(--ink)}
+
+/* creator videos (official TikTok / Instagram players, loaded on tap) */
+.cvids{margin:40px 0}
+.cvrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:640px}
+.cv .cvp,.cv iframe{display:block;position:relative;width:100%;aspect-ratio:9/16;border:0;padding:0;background:#22231F;color:#fff;cursor:pointer;overflow:hidden;text-align:left}
+.cv .cvp{background:radial-gradient(120% 80% at 50% 0%,#555D46 0%,#22231F 70%)}
+.cv .cvp .ytp{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:1px solid #fff;background:rgba(0,0,0,.25)}
+.cv .cvp .ytp::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+.cv .cvt{position:absolute;left:12px;right:12px;bottom:14px;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(17px,4.4vw,24px);line-height:1.15}
+.cv .cvl{margin-top:8px}
+.cvids figcaption{margin-top:10px;opacity:.7}

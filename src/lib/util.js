@@ -20,6 +20,11 @@ export const bibleUrl = (r) => 'https://www.biblegateway.com/passage/?search=' +
 // A creator's own TikTok post, embedded with TikTok's player. Accepts https://www.tiktok.com/@handle/video/<id>.
 export const tiktok = (u) => { const m = /^https:\/\/(?:www\.)?tiktok\.com\/@([\w.-]+)\/video\/(\d{8,25})(?:[/?#]|$)/i.exec(String(u || '').trim()); return m ? { handle: m[1], id: m[2], url: `https://www.tiktok.com/@${m[1]}/video/${m[2]}` } : null; };
 
+// An Instagram post or reel on the creator's own account. Accepts https://www.instagram.com/p/<code>/ or /reel/<code>/.
+export const insta = (u) => { const m = /^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel)\/([\w-]{5,20})\/?(?:[?#]|$)/i.exec(String(u || '').trim()); return m ? { code: m[2], url: `https://www.instagram.com/${m[1].toLowerCase()}/${m[2]}/` } : null; };
+// A story's creator videos: the subject's own posts, each played with the platform's official player.
+export const creatorVideos = (s) => (Array.isArray(s && s.videos) ? s.videos : []).map((v) => ({ title: String((v && v.title) || ''), tt: tiktok(v && v.tiktok), ig: insta(v && v.instagram) })).filter((v) => v.tt || v.ig).slice(0, 4);
+
 // Only stories the newsroom marked verified ever reach this file (the sync filters them).
 const ALL = (Array.isArray(raw) ? raw : []).filter((s) => s && s.id && s.title);
 // Best Reels This Week items live on /reels only; everything else is a story.
