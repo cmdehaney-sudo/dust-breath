@@ -31,8 +31,6 @@ function makeShort(canvas,s,opt={}){
   let img=opt.img||null;const iu=safeImg(s.image);if(!img&&iu){img=new Image();img.src=iu}
   let W=0,H=0,dpr=1,raf=0,t0=0,acc=0,playing=false;
   function size(){dpr=Math.min(2,devicePixelRatio||1);const r=canvas.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(typeof draw==='function'&&!playing)draw(acc||(RM?4:0))}
-  size();
-  const ro=new ResizeObserver(size);ro.observe(canvas);
   const ui=(px,w=600)=>`${w} ${px}px 'Inter Tight', Inter, sans-serif`;
   function spaced(txt,x,y,sp){for(const ch of txt){ctx.fillText(ch,x,y);x+=ctx.measureText(ch).width+sp}}
   function spacedW(txt,sp){let w=0;for(const ch of txt)w+=ctx.measureText(ch).width+sp;return w-sp}
@@ -93,13 +91,16 @@ function makeShort(canvas,s,opt={}){
   }
   function loop(now){if(!playing)return;const t=acc+(now-t0)/1000;if(!opt.loop&&t>=D){acc=D-.001;draw(acc);playing=false;opt.onEnd&&opt.onEnd();return}draw(t);raf=requestAnimationFrame(loop)}
   const api={
-    D,play(){if(playing)return;if(RM){draw(4);return}playing=true;t0=performance.now();raf=requestAnimationFrame(loop)},
+    D,play(){if(playing)return;if(RM&&opt.ambient){draw(4);return}playing=true;t0=performance.now();raf=requestAnimationFrame(loop)},
     pause(){if(!playing)return;acc+=(performance.now()-t0)/1000;playing=false;cancelAnimationFrame(raf)},
     get playing(){return playing},
     seek(t){acc=Math.max(0,t);t0=performance.now();if(!playing)draw(acc)},
     time(){return playing?acc+(performance.now()-t0)/1000:acc},
     stop(){playing=false;cancelAnimationFrame(raf);ro.disconnect()}
   };
+  /* size only once every helper above exists: size() draws, and draw() needs ui() */
+  size();
+  const ro=new ResizeObserver(size);ro.observe(canvas);
   draw(RM?4:0);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!playing)draw(acc||(RM?4:0))});
   return api;
